@@ -295,7 +295,11 @@ var TESTS = {
 };
 
 /** Kør denne én gang fra editoren (vælg "setup" i menuen og tryk Run). */
-function setup() { sheet(); Logger.log('Klar. Leads gemmes i fanen "Leads".'); }
+function setup() {
+  sheet();
+  var quota = MailApp.getRemainingDailyQuota();   // beder også om tilladelse til at sende mail
+  Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota);
+}
 
 function doPost(e) {
   try {
