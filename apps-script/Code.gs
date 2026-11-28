@@ -298,18 +298,18 @@ function setup() { sheet(); Logger.log('Klar. Leads gemmes i fanen "Leads".'); }
 
 function doPost(e) {
   try {
-    if (!e || !e.postData) { console.warn('Ingen data – doPost kaldes kun fra hjemmesiden, ikke med Run.'); return json({ ok: false, error: 'nodata' }); }
+    if (!e || !e.postData) { note('Ingen data – doPost kaldes kun fra hjemmesiden, ikke med Run.'); return json({ ok: false, error: 'nodata' }); }
     var d = JSON.parse(e.postData.contents);
-    if (d.hp_field) { console.warn('Stoppet af spamfeltet'); return json({ ok: true }); }   // honeypot: bots udfylder feltet
+    if (d.hp_field) { note('Stoppet af spamfeltet'); return json({ ok: true }); }   // honeypot: bots udfylder feltet
     var T = TESTS[d.test];
-    if (!T) { console.warn('Ukendt test: ' + d.test); return json({ ok: false, error: 'test' }); }
+    if (!T) { note('Ukendt test: ' + d.test); return json({ ok: false, error: 'test' }); }
     var answers = d.answers;
-    if (!Array.isArray(answers) || answers.length !== T.questions.length) { console.warn('Forkert antal svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
+    if (!Array.isArray(answers) || answers.length !== T.questions.length) { note('Forkert antal svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     for (var i = 0; i < answers.length; i++) {
-      if ([0, 1, 2, 3].indexOf(answers[i]) < 0) { console.warn('Ugyldigt svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
+      if ([0, 1, 2, 3].indexOf(answers[i]) < 0) { note('Ugyldigt svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     }
     var name = clean(d.name), company = clean(d.company), email = String(d.email || '').trim().slice(0, 120);
-    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) { console.warn('Felter afvist: navn=' + !!name + ' virksomhed=' + !!company + ' mail=' + email + ' samtykke=' + d.consent); return json({ ok: false, error: 'fields' }); }
+    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) { note('Felter afvist: navn=' + !!name + ' virksomhed=' + !!company + ' mail=' + email + ' samtykke=' + d.consent); return json({ ok: false, error: 'fields' }); }
 
     var r = score(T, answers);
     var lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -327,10 +327,10 @@ function doPost(e) {
         body: name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
           r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n') });
     }
-    console.log('Gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
+    note('OK – gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
     return json({ ok: true });
   } catch (err) {
-    console.error(err);
+    note('Fejl: ' + err + (err && err.stack ? ' | ' + err.stack : ''));
     return json({ ok: false, error: 'server' });
   }
 }
@@ -387,6 +387,15 @@ function sheet() {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+/** Skriver en linje i fanen "Log", så du kan se, hvad scriptet har gjort. */
+function note(msg) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sh = ss.getSheetByName('Log') || ss.insertSheet('Log');
+    sh.appendRow([new Date(), String(msg).slice(0, 2000)]);
+  } catch (e) { console.warn(msg); }
 }
 
 function clean(s) { return String(s || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 120); }
