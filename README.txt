@@ -11,7 +11,6 @@ Filer:
   per-sondrup.jpg   Portræt
 
 Mangler før siden går live:
-  - CVR-nr. i bunden ("[indsæt]" / "[insert]")
   - Link til booking i Google Kalender (knapperne åbner i dag en mail)
   - De to tests (vises som "Kommer snart")
   - Fjern linjen med "noindex" i index.html og en/index.html
