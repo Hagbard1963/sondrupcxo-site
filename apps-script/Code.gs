@@ -13,6 +13,7 @@
  */
 
 var OWNER_NAME = 'Per Sondrup';
+var SHEET_ID = '1sRG9PHmUOc4SSWJ8i49u7PoYNG4lpMaCTPfY2GF__kU';   // regnearket "SondrupCxO - leads fra test"
 var MAX_MAILS_PER_DAY = 100;
 
 var TESTS = {
@@ -379,7 +380,7 @@ function mayMail(email) {
 }
 
 function sheet() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById(SHEET_ID);
   var sh = ss.getSheetByName('Leads');
   if (!sh) {
     sh = ss.insertSheet('Leads');
@@ -392,7 +393,7 @@ function sheet() {
 /** Skriver en linje i fanen "Log", så du kan se, hvad scriptet har gjort. */
 function note(msg) {
   try {
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = SpreadsheetApp.openById(SHEET_ID);
     var sh = ss.getSheetByName('Log') || ss.insertSheet('Log');
     sh.appendRow([new Date(), String(msg).slice(0, 2000)]);
   } catch (e) { console.warn(msg); }
