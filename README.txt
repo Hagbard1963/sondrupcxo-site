@@ -14,5 +14,8 @@ Filer:
 
 Udestående:
   (Kontakt sker via mail til per@sondrupcxo.dk – ingen kalenderbooking)
-  - De to tests (vises som "Kommer snart")
-  - Opdatér privatlivspolitikken, når testene indsamler data
+  - Indsæt Apps Script-adressen i assets/config.js (se apps-script/Code.gs)
+  - Engelske versioner af testene
+
+Tests: ret spørgsmål og tekster i build/tests_data.py og kør python3 build/build.py.
+Det opdaterer både testsiderne og apps-script/Code.gs (som skal kopieres til Google igen).

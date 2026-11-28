@@ -1,0 +1,116 @@
+/**
+ * SondrupCxO – leads fra de gratis tests på sondrupcxo.dk
+ *
+ * Gemmer hver besvarelse i fanen "Leads", sender rapporten automatisk til
+ * den, der tog testen, og sender en kort besked til dig om det nye lead.
+ *
+ * Sikkerhed: scriptet regner selv scoren ud fra svarene og bruger kun sine
+ * egne, faste tekster i mailen. Det kan derfor ikke misbruges til at sende
+ * vilkårligt indhold. Der er desuden en spærre på gentagne mails til samme
+ * adresse og et dagligt loft over antal mails.
+ *
+ * Genereret fra build/tests_data.py – ret spørgsmål og tekster dér.
+ */
+
+var OWNER_NAME = 'Per Sondrup';
+var MAX_MAILS_PER_DAY = 100;
+
+var TESTS = __TESTS__;
+
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents);
+    if (d.website) return json({ ok: true });                       // honeypot: bots udfylder feltet
+    var T = TESTS[d.test];
+    if (!T) return json({ ok: false, error: 'test' });
+    var answers = d.answers;
+    if (!Array.isArray(answers) || answers.length !== T.questions.length) return json({ ok: false, error: 'answers' });
+    for (var i = 0; i < answers.length; i++) {
+      if ([0, 1, 2, 3].indexOf(answers[i]) < 0) return json({ ok: false, error: 'answers' });
+    }
+    var name = clean(d.name), company = clean(d.company), email = String(d.email || '').trim().slice(0, 120);
+    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) return json({ ok: false, error: 'fields' });
+
+    var r = score(T, answers);
+    var lock = LockService.getScriptLock(); lock.waitLock(10000);
+    try {
+      sheet().appendRow([new Date(), T.title, name, email, company, r.pct, r.level[1],
+        r.themes.map(function (t) { return t.name + ': ' + t.pct + '%'; }).join(' | '),
+        answers.join(','), 'Ja']);
+    } finally { lock.releaseLock(); }
+
+    if (mayMail(email)) {
+      MailApp.sendEmail({ to: email, subject: 'Jeres resultat: ' + r.level[1] + ' – og tre konkrete anbefalinger',
+        htmlBody: report(T, r, name), name: OWNER_NAME + ', SondrupCxO' });
+      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(),
+        subject: 'Nyt lead: ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
+        body: name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
+          r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n') });
+    }
+    return json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    return json({ ok: false, error: 'server' });
+  }
+}
+
+function score(T, answers) {
+  var total = 0, theme = T.themes.map(function () { return { sum: 0, max: 0 }; });
+  T.questions.forEach(function (q, i) { total += answers[i]; theme[q[0]].sum += answers[i]; theme[q[0]].max += 3; });
+  var pct = Math.round(total / (3 * T.questions.length) * 100);
+  var level = T.levels.filter(function (l) { return pct <= l[0]; })[0];
+  var themes = theme.map(function (t, i) { return { name: T.themes[i].name, rec: T.themes[i].rec, pct: Math.round(t.sum / t.max * 100), i: i }; });
+  var weakest = themes.slice().sort(function (a, b) { return a.pct - b.pct || a.i - b.i; }).slice(0, 3);
+  return { pct: pct, level: level, themes: themes, weakest: weakest };
+}
+
+function report(T, r, name) {
+  var navy = '#1F3864', grey = '#4A5363';
+  var bars = r.themes.map(function (t) {
+    return '<tr><td style="padding:6px 12px 6px 0;color:' + grey + ';font-size:14px">' + esc(t.name) + '</td>' +
+      '<td style="width:220px;padding:6px 0"><div style="background:#E3E7EE;height:10px;border-radius:5px">' +
+      '<div style="background:' + navy + ';height:10px;border-radius:5px;width:' + Math.max(t.pct, 2) + '%"></div></div></td>' +
+      '<td style="padding:6px 0 6px 12px;font-size:14px;color:' + navy + '"><b>' + t.pct + ' %</b></td></tr>';
+  }).join('');
+  var recs = r.weakest.map(function (t) {
+    return '<li style="margin-bottom:10px"><b>' + esc(t.name) + ':</b> ' + esc(t.rec) + '</li>';
+  }).join('');
+  return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#1B2333;line-height:1.5">' +
+    '<p>Hej ' + esc(name) + '</p>' +
+    '<p>Tak fordi I tog testen <b>' + esc(T.title) + '</b>. I scorede <b>' + r.pct + ' ud af 100</b> og er på niveauet <b>' + esc(r.level[1]) + '</b>.</p>' +
+    '<p style="color:' + grey + '">' + esc(r.level[2]) + '</p>' +
+    '<h3 style="color:' + navy + ';margin:24px 0 8px">Resultat pr. tema</h3><table style="border-collapse:collapse">' + bars + '</table>' +
+    '<h3 style="color:' + navy + ';margin:24px 0 8px">Jeres tre vigtigste anbefalinger</h3><ol style="padding-left:20px">' + recs + '</ol>' +
+    '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p>' +
+    '<p>Venlig hilsen<br>' + OWNER_NAME + '<br>SondrupCxO · +45 2514 6381 · <a href="https://sondrupcxo.dk">sondrupcxo.dk</a></p></div>';
+}
+
+function mayMail(email) {
+  var cache = CacheService.getScriptCache(), key = 'm_' + email.toLowerCase();
+  if (cache.get(key)) return false;                                  // højst én rapport pr. adresse pr. 10 min.
+  var props = PropertiesService.getScriptProperties();
+  var today = Utilities.formatDate(new Date(), 'Europe/Copenhagen', 'yyyy-MM-dd');
+  var count = props.getProperty('day') === today ? Number(props.getProperty('count') || 0) : 0;
+  if (count >= MAX_MAILS_PER_DAY) return false;
+  props.setProperties({ day: today, count: String(count + 1) });
+  cache.put(key, '1', 600);
+  return true;
+}
+
+function sheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('Leads');
+  if (!sh) {
+    sh = ss.insertSheet('Leads');
+    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function clean(s) { return String(s || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 120); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+/** Kør denne én gang fra editoren for at give scriptet lov til at sende mails og skrive i arket. */
+function setup() { sheet(); Logger.log('Klar. Leads gemmes i fanen "Leads".'); }
