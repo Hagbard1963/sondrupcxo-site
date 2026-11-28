@@ -165,10 +165,10 @@
       if (!cb.checked) { msg.textContent = 'Sæt flueben for at acceptere, at vi må gemme dine oplysninger.'; return; }
       send.disabled = true; msg.textContent = 'Sender …';
       var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, website: hp.value });
-      fetch(URL, { method: 'POST', body: body })
-        .then(function (res) { return res.json(); })
-        .then(function (d) {
-          if (!d || !d.ok) throw new Error('fejl');
+      // no-cors: Google Apps Script sender ikke de CORS-headere, browseren kræver for at læse svaret.
+      // Besvarelsen når frem, men svaret kan ikke læses – derfor regnes et gennemført kald som succes.
+      fetch(URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+        .then(function () {
           while (box.firstChild) box.removeChild(box.firstChild);
           box.appendChild(el('h2', null, 'Tak – rapporten er på vej'));
           box.appendChild(el('p', null, 'Rapporten er sendt til ' + em + '. Kan du ikke se den inden for et par minutter, så tjek dit spamfilter.'));
