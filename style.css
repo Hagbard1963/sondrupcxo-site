@@ -141,3 +141,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .services .step .you{font-weight:600;color:#1F3864;margin-top:4px}
 .step ul{list-style:disc;margin:0;padding-left:18px;font-size:15px;color:#4A5363;display:flex;flex-direction:column;gap:4px}
 .services .step li,.services .step li:last-child{display:list-item;padding:0;border:0;gap:0}
+
+/* Fast forløb */
+.package{margin-top:24px;background:#1F3864;color:#fff;border-radius:4px;padding:40px;display:flex;flex-wrap:wrap;gap:32px 56px}
+.pkg-text{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.package .kicker{color:#9DC3E6}
+.package h3{color:#fff;font-size:30px;font-weight:800}
+.package p{font-size:17px;color:#D6E4F7}
+.pkg-list{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.package .you{font-weight:600;color:#fff}
+.pkg-list ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#D6E4F7}
+.package .pkg-meta{margin-top:auto;padding-top:12px;border-top:1px solid #3A5A8C;font-size:15px;font-weight:600;color:#fff}
+@media (max-width:640px){.package{padding:28px 24px}}
