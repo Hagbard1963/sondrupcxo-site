@@ -146,7 +146,7 @@
     var name = field('name', 'Navn', 'text', 'name');
     var mail = field('email', 'E-mail', 'email', 'email');
     var comp = field('company', 'Virksomhed', 'text', 'organization');
-    var hp = el('input'); hp.name = 'website'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
+    var hp = el('input'); hp.name = 'hp_field'; hp.tabIndex = -1; hp.autocomplete = 'new-password'; hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
     f.appendChild(hp);
     var c = el('label', 'quiz-consent');
     var cb = el('input'); cb.type = 'checkbox'; cb.required = true;
@@ -164,7 +164,7 @@
       if (!name.value.trim() || !comp.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Udfyld navn, en gyldig e-mail og virksomhed.'; return; }
       if (!cb.checked) { msg.textContent = 'Sæt flueben for at acceptere, at vi må gemme dine oplysninger.'; return; }
       send.disabled = true; msg.textContent = 'Sender …';
-      var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, website: hp.value });
+      var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, hp_field: hp.value });
       // no-cors: Google Apps Script sender ikke de CORS-headere, browseren kræver for at læse svaret.
       // Besvarelsen når frem, men svaret kan ikke læses – derfor regnes et gennemført kald som succes.
       fetch(URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })

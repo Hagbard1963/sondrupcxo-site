@@ -17,19 +17,23 @@ var MAX_MAILS_PER_DAY = 100;
 
 var TESTS = __TESTS__;
 
+/** Kør denne én gang fra editoren (vælg "setup" i menuen og tryk Run). */
+function setup() { sheet(); Logger.log('Klar. Leads gemmes i fanen "Leads".'); }
+
 function doPost(e) {
   try {
+    if (!e || !e.postData) { console.warn('Ingen data – doPost kaldes kun fra hjemmesiden, ikke med Run.'); return json({ ok: false, error: 'nodata' }); }
     var d = JSON.parse(e.postData.contents);
-    if (d.website) return json({ ok: true });                       // honeypot: bots udfylder feltet
+    if (d.hp_field) { console.warn('Stoppet af spamfeltet'); return json({ ok: true }); }   // honeypot: bots udfylder feltet
     var T = TESTS[d.test];
-    if (!T) return json({ ok: false, error: 'test' });
+    if (!T) { console.warn('Ukendt test: ' + d.test); return json({ ok: false, error: 'test' }); }
     var answers = d.answers;
-    if (!Array.isArray(answers) || answers.length !== T.questions.length) return json({ ok: false, error: 'answers' });
+    if (!Array.isArray(answers) || answers.length !== T.questions.length) { console.warn('Forkert antal svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     for (var i = 0; i < answers.length; i++) {
-      if ([0, 1, 2, 3].indexOf(answers[i]) < 0) return json({ ok: false, error: 'answers' });
+      if ([0, 1, 2, 3].indexOf(answers[i]) < 0) { console.warn('Ugyldigt svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     }
     var name = clean(d.name), company = clean(d.company), email = String(d.email || '').trim().slice(0, 120);
-    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) return json({ ok: false, error: 'fields' });
+    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) { console.warn('Felter afvist: navn=' + !!name + ' virksomhed=' + !!company + ' mail=' + email + ' samtykke=' + d.consent); return json({ ok: false, error: 'fields' }); }
 
     var r = score(T, answers);
     var lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -47,6 +51,7 @@ function doPost(e) {
         body: name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
           r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n') });
     }
+    console.log('Gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
     return json({ ok: true });
   } catch (err) {
     console.error(err);
@@ -111,6 +116,3 @@ function sheet() {
 function clean(s) { return String(s || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, 120); }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-
-/** Kør denne én gang fra editoren for at give scriptet lov til at sende mails og skrive i arket. */
-function setup() { sheet(); Logger.log('Klar. Leads gemmes i fanen "Leads".'); }
