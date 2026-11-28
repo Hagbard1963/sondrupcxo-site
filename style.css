@@ -1,4 +1,7 @@
 /* SondrupCxO – layout B (lys og redaktionel) */
+/* Skrifttyper ligger lokalt (ingen data sendes til Google) */
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/manrope.woff2) format('woff2')}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1B2333;background:#fff;line-height:1.6}
@@ -153,3 +156,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pkg-list ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#D6E4F7}
 .package .pkg-meta{margin-top:auto;padding-top:12px;border-top:1px solid #3A5A8C;font-size:15px;font-weight:600;color:#fff}
 @media (max-width:640px){.package{padding:28px 24px}}
+
+/* Footer-link og privatlivsside */
+footer a{color:#BDD7EE}
+footer a:hover{color:#fff}
+.legal{max-width:760px;margin:0 auto;padding:72px 32px 104px}
+.legal h1{font-size:clamp(34px,5vw,48px);font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.legal .updated{color:#5B6472;font-size:15px;margin-bottom:40px}
+.legal h2{font-size:22px;font-weight:800;letter-spacing:0;margin:36px 0 10px}
+.legal p,.legal li{font-size:17px;color:#2B3445}
+.legal p+p{margin-top:12px}
+.legal ul{margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.legal ul+p{margin-top:12px}
