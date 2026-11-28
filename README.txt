@@ -11,6 +11,6 @@ Filer:
   per-sondrup.jpg   Portræt
 
 Mangler før siden går live:
-  - Link til booking i Google Kalender (knapperne åbner i dag en mail)
+  (Kontakt sker via mail til per@sondrupcxo.dk – ingen kalenderbooking)
   - De to tests (vises som "Kommer snart")
   - Fjern linjen med "noindex" i index.html og en/index.html
