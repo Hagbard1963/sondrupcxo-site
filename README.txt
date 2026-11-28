@@ -12,6 +12,7 @@ Filer:
   privatliv.html    Privatlivspolitik (dansk) – en/privacy.html er den engelske
   fonts/            Skrifttyper (Inter og Manrope) hostet lokalt af hensyn til GDPR
 
+Udestående:
   (Kontakt sker via mail til per@sondrupcxo.dk – ingen kalenderbooking)
   - De to tests (vises som "Kommer snart")
   - Opdatér privatlivspolitikken, når testene indsamler data
