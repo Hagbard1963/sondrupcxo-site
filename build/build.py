@@ -31,7 +31,7 @@ PAGE = '''<!doctype html>
 
 <header>
 <div class="wrap bar">
-<a class="logo" href="./">Sondrup<span>CxO</span></a>
+<a class="logo" href="./">Sondrup<span>CxO</span><small class="tagline">Fra strategi til resultater</small></a>
 <nav aria-label="Hovedmenu">
 <a href="./">Forside</a>
 <a href="./#tests">Gratis tests</a>

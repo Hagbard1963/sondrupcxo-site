@@ -234,3 +234,7 @@ footer a:hover{color:#fff}
 .fit-note{background:#F4F6FA;border-radius:4px;padding:24px 28px;align-self:start}
 .fit-note h3{font-size:17px}
 .fit-note p{font-size:15px;color:#4A5363}
+
+/* Tagline under logo */
+.logo{display:inline-block;line-height:1.15}
+.logo .tagline{display:block;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.3px;color:#5B6472;margin-top:3px}
