@@ -24,6 +24,15 @@ PAGE = '''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | Gratis test | SondrupCxO</title>
 <meta name="description" content="{intro}">
+<link rel="canonical" href="https://sondrupcxo.dk/test-{id}.html">
+<meta property="og:title" content="{title} | Gratis test | SondrupCxO">
+<meta property="og:description" content="{intro}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SondrupCxO">
+<meta property="og:url" content="https://sondrupcxo.dk/test-{id}.html">
+<meta property="og:locale" content="da_DK">
+<meta property="og:image" content="https://sondrupcxo.dk/assets/og-da.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>

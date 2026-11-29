@@ -1,0 +1,21 @@
+# SondrupCxO – alle søgemaskiner og AI-tjenester er velkomne
+User-agent: *
+Allow: /
+Disallow: /build/
+Disallow: /apps-script/
+
+# AI-søgning og -assistenter (eksplicit velkomne)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://sondrupcxo.dk/sitemap.xml
