@@ -14,7 +14,8 @@ Filer:
 
 Udestående:
   (Kontakt sker via mail til per@sondrupcxo.dk – ingen kalenderbooking)
-  - Indsæt Apps Script-adressen i assets/config.js (se apps-script/Code.gs)
+  - PARKERET: rapportmails til eksterne modtagere når ikke frem – slå DKIM/SPF til (Google Admin + DanDomain)
+  - DNS hos DanDomain og CNAME-fil, når siden skal på sondrupcxo.dk
   - Engelske versioner af testene
 
 Tests: ret spørgsmål og tekster i build/tests_data.py og kør python3 build/build.py.
