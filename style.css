@@ -217,3 +217,15 @@ footer a:hover{color:#fff}
 .case h3{font-size:21px;font-weight:800;line-height:1.25}
 .case .tag{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#3A62AA}
 .case p:last-child{font-size:16px;color:#4A5363}
+
+/* Hvem jeg hjælper */
+.fit{padding-top:0}
+.fit .wrap{display:flex;flex-direction:column;gap:32px}
+.fit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px 56px}
+.fit-col{display:flex;flex-direction:column;gap:14px}
+.fit-col h3{font-size:20px;font-weight:800}
+.fit-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fit-col li{position:relative;padding-left:30px;font-size:16px;color:#2B3445}
+.fit-yes li::before{content:"✓";position:absolute;left:0;top:0;color:#1F7A4D;font-weight:800}
+.fit-no li::before{content:"–";position:absolute;left:4px;top:0;color:#8A93A3;font-weight:800}
+.fit-no strong{color:#1F3864}
