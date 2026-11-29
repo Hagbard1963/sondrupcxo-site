@@ -209,3 +209,11 @@ footer a:hover{color:#fff}
 .quiz-recs{padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:17px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:640px){.quiz{padding:40px 20px 64px}.quiz-big b{font-size:64px}.quiz-mail{padding:24px 20px}}
+
+/* Udvalgte opgaver */
+.cases .wrap{display:flex;flex-direction:column;gap:32px}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.case{border:1px solid #E3E7EE;border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.case h3{font-size:21px;font-weight:800;line-height:1.25}
+.case .tag{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#3A62AA}
+.case p:last-child{font-size:16px;color:#4A5363}
