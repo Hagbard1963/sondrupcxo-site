@@ -238,3 +238,12 @@ footer a:hover{color:#fff}
 /* Tagline under logo */
 .logo{display:inline-block;line-height:1.15}
 .logo .tagline{display:block;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.3px;color:#5B6472;margin-top:3px}
+
+/* Sådan kommer vi i gang */
+.steps-flow{margin-top:48px;display:flex;flex-direction:column;gap:20px}
+.steps-flow h3{font-size:24px;font-weight:800}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.flow li{display:flex;gap:16px;align-items:flex-start}
+.flow-no{flex:none;width:40px;height:40px;border-radius:50%;background:#1F3864;color:#fff;font-family:Manrope,sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.flow h4{font-family:Manrope,sans-serif;font-size:18px;font-weight:800;color:#1F3864;margin:6px 0 6px}
+.flow p{font-size:16px;color:#4A5363}
