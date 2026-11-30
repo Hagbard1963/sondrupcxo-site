@@ -15,6 +15,13 @@
 var OWNER_NAME = 'Per Sondrup';
 var SHEET_ID = '1sRG9PHmUOc4SSWJ8i49u7PoYNG4lpMaCTPfY2GF__kU';   // regnearket "SondrupCxO - leads fra test"
 var MAX_MAILS_PER_DAY = 100;
+var SIGNATURE = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#1B2333;margin-top:8px"><tr><td>' +
+  '<b style="font-size:14px;color:#1F3864">Per Sondrup</b><br>' +
+  'Rådgiver og bestyrelsesmedlem<br>' +
+  '<b style="color:#1F3864">Sondrup<span style="color:#3A62AA">CxO</span></b> · Fra strategi til resultater<br>' +
+  '<a href="tel:+4525146381" style="color:#1B2333;text-decoration:none">+45 2514 6381</a> · <a href="mailto:per@sondrupcxo.dk" style="color:#1B2333;text-decoration:none">per@sondrupcxo.dk</a> · <a href="https://sondrupcxo.dk" style="color:#3A62AA;text-decoration:none">sondrupcxo.dk</a><br>' +
+  '<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none"><img src="https://sondrupcxo.dk/assets/linkedin.png" width="16" height="16" alt="LinkedIn" style="vertical-align:-3px;border:0"></a>&nbsp;<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none">linkedin.com/in/sondrup</a>' +
+  '</td></tr></table>';
 
 var TESTS = {
  "ai": {
@@ -656,8 +663,8 @@ function report(T, r, name) {
     '<p style="color:' + grey + '">' + esc(r.level[2]) + '</p>' +
     '<h3 style="color:' + navy + ';margin:24px 0 8px">' + (en ? 'Result by theme' : 'Resultat pr. tema') + '</h3><table style="border-collapse:collapse">' + bars + '</table>' +
     '<h3 style="color:' + navy + ';margin:24px 0 8px">' + (en ? 'Your three most important recommendations' : 'Jeres tre vigtigste anbefalinger') + '</h3><ol style="padding-left:20px">' + recs + '</ol>' +
-    (en ? '<p>Would you like help with the next steps? Reply to this email, and we will find 30 minutes for a free, no-obligation conversation.</p><p>Kind regards</p></div>'
-        : '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p><p>Venlig hilsen</p></div>');
+    (en ? '<p>Would you like help with the next steps? Reply to this email, and we will find 30 minutes for a free, no-obligation conversation.</p><p>Kind regards</p>' + SIGNATURE + '</div>'
+        : '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p><p>Venlig hilsen</p>' + SIGNATURE + '</div>');
 }
 
 function mayMail(email) {
