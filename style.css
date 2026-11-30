@@ -138,6 +138,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .asnet-txt span:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
 .asnet strong{color:#1F3864;font-size:17px}
 .asnet:hover{border-color:#1F3864}
+.henley{margin-top:20px}
+.henley img{width:112px}
 
 /* Ydelse med to trin */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
