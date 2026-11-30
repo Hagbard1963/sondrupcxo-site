@@ -163,7 +163,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .services .step li,.services .step li:last-child{display:list-item;padding:0;border:0;gap:0}
 
 /* Fast forløb */
-.package{margin-top:24px;background:#1F3864;color:#fff;border-radius:4px;padding:40px;display:flex;flex-wrap:wrap;gap:32px 56px}
+.package{margin-top:48px;background:#1F3864;color:#fff;border-radius:4px;padding:40px;display:flex;flex-wrap:wrap;gap:32px 56px}
 .pkg-text{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .package .kicker{color:#9DC3E6}
 .package h3{color:#fff;font-size:30px;font-weight:800}
