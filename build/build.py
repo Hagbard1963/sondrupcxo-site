@@ -31,7 +31,7 @@ PAGE = '''<!doctype html>
 <meta property="og:site_name" content="SondrupCxO">
 <meta property="og:url" content="https://sondrupcxo.dk/test-{id}.html">
 <meta property="og:locale" content="da_DK">
-<meta property="og:image" content="https://sondrupcxo.dk/assets/og-da.png">
+<meta property="og:image" content="https://sondrupcxo.dk/assets/{ogimg}.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -66,5 +66,5 @@ PAGE = '''<!doctype html>
 </html>
 '''
 for t in TESTS.values():
-    (root / f"test-{t['id']}.html").write_text(PAGE.format(**t), encoding='utf8')
+    (root / f"test-{t['id']}.html").write_text(PAGE.format(**t, ogimg='og-ai' if t['id'] == 'ai' else 'og-sov'), encoding='utf8')
 print('ok:', ', '.join(f"test-{t['id']}.html" for t in TESTS.values()))
