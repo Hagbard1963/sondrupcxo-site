@@ -61,4 +61,64 @@ SOV = {
   ],
 }
 
-TESTS = {"ai": AI, "suveraenitet": SOV}
+AI_EN = {
+  "id": "ai-en", "lang": "en", "slug": "test-ai", "og": "og-ai-en",
+  "title": "How AI-ready is your company?",
+  "intro": "10 questions · under 3 minutes. Answer as honestly as you can – there are no right or wrong answers.",
+  "scoreLabel": "AI readiness",
+  "themes": [
+    {"name": "Strategy and leadership", "rec": "Appoint an owner and choose three concrete use cases with targets for the next 90 days."},
+    {"name": "Use today", "rec": "Start with time-consuming routine tasks such as quotes, minutes and emails, and measure the time saved."},
+    {"name": "Data and systems", "rec": "Map where your most important data lives and which systems can be connected to AI tools."},
+    {"name": "Skills and culture", "rec": "Run a hands-on workshop where employees solve their own tasks with AI."},
+    {"name": "Governance and risk", "rec": "Write a short AI policy on confidential data, GDPR and approved tools, and make sure everyone knows it."},
+  ],
+  "questions": [
+    [0, "Has management decided what AI should be used for in your business?", ["No, it has not been discussed", "We have talked about it, but nothing is decided", "We have identified some concrete use cases", "Yes, with goals, owners and budget"]],
+    [0, "Who owns the AI effort in the company?", ["No one", "It is up to each employee", "An enthusiast drives it alongside their job", "A named manager is responsible"]],
+    [1, "How much do employees use AI tools such as ChatGPT, Copilot or Claude in their work?", ["Not at all, or we don't know", "A few are trying it on their own", "Many use it regularly", "It is a fixed part of the work in several departments"]],
+    [1, "Have you measured the gains from AI, such as time saved or better quality?", ["No", "We have a sense of it", "We have measured it for individual tasks", "Yes, and we use the numbers to prioritise"]],
+    [2, "Where does your most important data live, such as customers, orders and finance?", ["Spread across spreadsheets, emails and people's heads", "In several systems that don't talk to each other", "Mainly in a few central systems", "In integrated systems where data is easy to extract"]],
+    [2, "Can your systems be connected to AI tools, for example via integrations or APIs?", ["We don't know", "Hardly, they are old or closed", "Some of them", "Yes, and we have already tried it"]],
+    [3, "Have employees been trained to use AI safely and effectively?", ["No", "Some have taught themselves", "We have held a course or workshop", "Yes, continuously and tailored to each role"]],
+    [3, "How do employees feel about AI?", ["Sceptical or uneasy", "Wait-and-see", "Curious", "Enthusiastic and coming up with ideas themselves"]],
+    [4, "Do you have an AI policy on what is and isn't allowed?", ["No", "Informal agreements", "A written policy, but not everyone knows it", "A written policy that everyone knows and follows"]],
+    [4, "Are you on top of GDPR, confidential data and the EU AI Act when you use AI?", ["We have not considered it", "We are unsure what applies", "We have the basics in place", "Yes, assessed and documented"]],
+  ],
+  "levels": [
+    [25, "Waiting", "You have not really started yet. That is normal, but your competitors are moving. The first step is to find two or three tasks where AI can save time straight away."],
+    [50, "Curious", "There is interest and scattered experiments, but no direction. The next step is to bring the effort together and give it an owner."],
+    [75, "Experimenting", "You use AI and see gains. Now it is about measuring the effect and scaling what works."],
+    [100, "Ready to scale", "You are well under way. The focus is to build AI into core processes while keeping risks and regulation under control."],
+  ],
+}
+
+SOV_EN = {
+  "id": "sovereignty-en", "lang": "en", "slug": "test-sovereignty", "og": "og-sov-en",
+  "title": "How dependent are you on foreign suppliers?",
+  "intro": "8 questions · under 3 minutes. A digital sovereignty dependency check – see your risk profile and whether you have a plan B.",
+  "scoreLabel": "Resilience",
+  "themes": [
+    {"name": "Overview", "rec": "List your 10 most critical systems with supplier, country and who owns the relationship."},
+    {"name": "Data and location", "rec": "Check where data lives in your most important systems, and make sure you have a backup you can access yourselves."},
+    {"name": "Contracts and exit", "rec": "Review contracts for data export, price changes and termination before they are up for renewal."},
+    {"name": "Contingency and alternatives", "rec": "Describe what you will do if your most important service disappears for a week, and find an alternative for the most critical ones."},
+  ],
+  "questions": [
+    [0, "Do you have a list of your business-critical systems and their suppliers?", ["No", "We know the main ones off the top of our heads", "Yes, but it is not up to date", "Yes, and it is kept up to date"]],
+    [0, "Do you know which country your key suppliers are based in and which laws they are subject to?", ["No", "For some of them", "For most of them", "Yes, for all critical suppliers"]],
+    [1, "Do you know where your data is physically stored?", ["No", "We assume \"in the cloud\"", "We know for the most important systems", "Yes, and we have chosen EU hosting where it matters"]],
+    [1, "Do you have a copy of your most important data outside the supplier's system?", ["No", "We think the supplier takes care of that", "Yes, for some systems", "Yes, ongoing backups that we can access ourselves"]],
+    [2, "Can you get your data out in a usable format if you change supplier?", ["We don't know", "It is uncertain", "Yes, for most systems", "Yes, it is in the contracts"]],
+    [2, "How easily can suppliers change prices and terms for you?", ["We have not looked at it", "They can change them at any time", "With notice under the contract", "We have locked terms and a right to terminate"]],
+    [3, "What happens to operations if your most important cloud service is down for a week?", ["We come to a standstill", "Major problems, but we can cope", "We have an emergency procedure", "We have a tested plan and an alternative"]],
+    [3, "Do you have an exit plan or known alternatives for your most critical suppliers?", ["No", "We have an idea of alternatives", "For some suppliers", "Yes, described and assessed"]],
+  ],
+  "levels": [
+    [40, "High vulnerability", "You have limited overview of your dependencies. If a key supplier changes terms or shuts down, it could hit operations hard. Start by mapping your critical systems."],
+    [70, "Moderate", "You know your most important dependencies but lack a plan B. The next step is to secure data and exit options for the most critical systems."],
+    [100, "Resilient", "You have your dependencies under control and a contingency plan. Keep the overview up to date and test the plan regularly."],
+  ],
+}
+
+TESTS = {"ai": AI, "suveraenitet": SOV, "ai-en": AI_EN, "sovereignty-en": SOV_EN}

@@ -9,6 +9,25 @@
   var URL = (window.SONDRUP_LEADS_URL || '').trim();
   var answers = [];
   var step = 0;
+  var I18N = {
+    da: { kicker: 'Gratis test', start: 'Start testen', note: 'Du ser dit resultat med det samme. Vil du have rapporten med anbefalinger, kan du få den på mail bagefter.',
+      q: function (a, b) { return 'Spørgsmål ' + a + ' af ' + b; }, back: '← Forrige spørgsmål', result: 'Jeres resultat', byTheme: 'Resultat pr. tema', again: 'Tag testen igen',
+      recs: 'Jeres tre vigtigste anbefalinger', help: 'Vil I have hjælp til de næste skridt? ', write: 'Skriv til mig', resultSubj: 'Resultat: ', slot: ', så finder vi 30 minutter til en gratis og uforpligtende snak.',
+      formH: 'Få rapporten med jeres tre vigtigste anbefalinger på mail', name: 'Navn', email: 'E-mail', company: 'Virksomhed',
+      consent: 'Jeg accepterer, at SondrupCxO gemmer mine oplysninger og svar og må kontakte mig om resultatet. Læs ', policy: 'privatlivspolitikken', policyUrl: 'privatliv.html',
+      send: 'Send mig rapporten', errFields: 'Udfyld navn, en gyldig e-mail og virksomhed.', errConsent: 'Sæt flueben for at acceptere, at vi må gemme dine oplysninger.', sending: 'Sender …',
+      thanks: 'Tak – rapporten er på vej', sent: function (e) { return 'Rapporten er sendt til ' + e + '. Kan du ikke se den inden for et par minutter, så tjek dit spamfilter.'; },
+      err: 'Noget gik galt. Prøv igen, eller skriv direkte til per@sondrupcxo.dk.' },
+    en: { kicker: 'Free test', start: 'Start the test', note: 'You see your result straight away. If you want the report with recommendations, you can get it by email afterwards.',
+      q: function (a, b) { return 'Question ' + a + ' of ' + b; }, back: '← Previous question', result: 'Your result', byTheme: 'Result by theme', again: 'Take the test again',
+      recs: 'Your three most important recommendations', help: 'Would you like help with the next steps? ', write: 'Write to me', resultSubj: 'Result: ', slot: ', and we will find 30 minutes for a free, no-obligation conversation.',
+      formH: 'Get the report with your three most important recommendations by email', name: 'Name', email: 'Email', company: 'Company',
+      consent: 'I agree that SondrupCxO stores my details and answers and may contact me about the result. Read the ', policy: 'privacy policy', policyUrl: 'privacy.html',
+      send: 'Send me the report', errFields: 'Please fill in your name, a valid email and your company.', errConsent: 'Please tick the box to accept that we may store your details.', sending: 'Sending …',
+      thanks: 'Thank you – the report is on its way', sent: function (e) { return 'The report has been sent to ' + e + '. If you cannot see it within a few minutes, check your spam folder.'; },
+      err: 'Something went wrong. Please try again, or write directly to per@sondrupcxo.dk.' }
+  };
+  var L = I18N[T.lang || 'da'];
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -30,21 +49,21 @@
 
   function intro() {
     clear();
-    root.appendChild(el('p', 'kicker', 'Gratis test'));
+    root.appendChild(el('p', 'kicker', L.kicker));
     root.appendChild(el('h1', null, T.title));
     root.appendChild(el('p', 'lead', T.intro));
-    var b = el('button', 'btn', 'Start testen');
+    var b = el('button', 'btn', L.start);
     b.type = 'button';
     b.onclick = function () { step = 0; answers = []; question(); };
     root.appendChild(b);
-    root.appendChild(el('p', 'quiz-note', 'Du ser dit resultat med det samme. Vil du have rapporten med anbefalinger, kan du få den på mail bagefter.'));
+    root.appendChild(el('p', 'quiz-note', L.note));
   }
 
   function question() {
     clear();
     var q = T.questions[step], n = T.questions.length;
     var top = el('div', 'quiz-top');
-    top.appendChild(el('span', null, 'Spørgsmål ' + (step + 1) + ' af ' + n));
+    top.appendChild(el('span', null, L.q(step + 1, n)));
     top.appendChild(el('span', null, T.themes[q[0]].name));
     root.appendChild(top);
     var bar = el('div', 'quiz-bar'), fill = el('div');
@@ -63,7 +82,7 @@
     });
     root.appendChild(opts);
     if (step > 0) {
-      var back = el('button', 'quiz-back', '← Forrige spørgsmål');
+      var back = el('button', 'quiz-back', L.back);
       back.type = 'button';
       back.onclick = function () { step--; question(); };
       root.appendChild(back);
@@ -74,7 +93,7 @@
   function result() {
     clear();
     var r = score();
-    root.appendChild(el('p', 'kicker', 'Jeres resultat'));
+    root.appendChild(el('p', 'kicker', L.result));
     var head = el('div', 'quiz-score');
     var big = el('div', 'quiz-big');
     big.appendChild(el('b', null, String(r.pct)));
@@ -86,7 +105,7 @@
     head.appendChild(lv);
     root.appendChild(head);
 
-    root.appendChild(el('h2', 'quiz-h2', 'Resultat pr. tema'));
+    root.appendChild(el('h2', 'quiz-h2', L.byTheme));
     var bars = el('div', 'quiz-themes');
     r.themes.forEach(function (t) {
       var row = el('div', 'quiz-theme');
@@ -105,7 +124,7 @@
     if (URL) { mailForm(box, r); } else { recsInline(box, r); }
     root.appendChild(box);
 
-    var again = el('button', 'quiz-back', 'Tag testen igen');
+    var again = el('button', 'quiz-back', L.again);
     again.type = 'button';
     again.onclick = intro;
     root.appendChild(again);
@@ -123,18 +142,18 @@
   }
 
   function recsInline(box, r) {
-    box.appendChild(el('h2', null, 'Jeres tre vigtigste anbefalinger'));
+    box.appendChild(el('h2', null, L.recs));
     box.appendChild(recsList(r));
-    var p = el('p', null, 'Vil I have hjælp til de næste skridt? ');
-    var a = el('a', null, 'Skriv til mig');
-    a.href = 'mailto:per@sondrupcxo.dk?subject=' + encodeURIComponent('Resultat: ' + T.title + ' (' + r.pct + '/100)');
+    var p = el('p', null, L.help);
+    var a = el('a', null, L.write);
+    a.href = 'mailto:per@sondrupcxo.dk?subject=' + encodeURIComponent(L.resultSubj + T.title + ' (' + r.pct + '/100)');
     p.appendChild(a);
-    p.appendChild(document.createTextNode(', så finder vi 30 minutter til en gratis og uforpligtende snak.'));
+    p.appendChild(document.createTextNode(L.slot));
     box.appendChild(p);
   }
 
   function mailForm(box, r) {
-    box.appendChild(el('h2', null, 'Få rapporten med jeres tre vigtigste anbefalinger på mail'));
+    box.appendChild(el('h2', null, L.formH));
     var f = el('form');
     f.noValidate = true;
     function field(name, label, type, auto) {
@@ -143,40 +162,40 @@
       var i = el('input'); i.name = name; i.type = type; i.required = true; i.autocomplete = auto; i.maxLength = 120;
       w.appendChild(i); f.appendChild(w); return i;
     }
-    var name = field('name', 'Navn', 'text', 'name');
-    var mail = field('email', 'E-mail', 'email', 'email');
-    var comp = field('company', 'Virksomhed', 'text', 'organization');
+    var name = field('name', L.name, 'text', 'name');
+    var mail = field('email', L.email, 'email', 'email');
+    var comp = field('company', L.company, 'text', 'organization');
     var hp = el('input'); hp.name = 'hp_field'; hp.tabIndex = -1; hp.autocomplete = 'new-password'; hp.className = 'hp'; hp.setAttribute('aria-hidden', 'true');
     f.appendChild(hp);
     var c = el('label', 'quiz-consent');
     var cb = el('input'); cb.type = 'checkbox'; cb.required = true;
     c.appendChild(cb);
-    var ct = el('span', null, 'Jeg accepterer, at SondrupCxO gemmer mine oplysninger og svar og må kontakte mig om resultatet. Læs ');
-    var pl = el('a', null, 'privatlivspolitikken'); pl.href = 'privatliv.html'; pl.target = '_blank';
+    var ct = el('span', null, L.consent);
+    var pl = el('a', null, L.policy); pl.href = L.policyUrl; pl.target = '_blank';
     ct.appendChild(pl); ct.appendChild(document.createTextNode('.'));
     c.appendChild(ct); f.appendChild(c);
     var msg = el('p', 'quiz-msg');
-    var send = el('button', 'btn', 'Send mig rapporten'); send.type = 'submit';
+    var send = el('button', 'btn', L.send); send.type = 'submit';
     f.appendChild(send); f.appendChild(msg);
     f.onsubmit = function (e) {
       e.preventDefault();
       var em = mail.value.trim();
-      if (!name.value.trim() || !comp.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Udfyld navn, en gyldig e-mail og virksomhed.'; return; }
-      if (!cb.checked) { msg.textContent = 'Sæt flueben for at acceptere, at vi må gemme dine oplysninger.'; return; }
-      send.disabled = true; msg.textContent = 'Sender …';
+      if (!name.value.trim() || !comp.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = L.errFields; return; }
+      if (!cb.checked) { msg.textContent = L.errConsent; return; }
+      send.disabled = true; msg.textContent = L.sending;
       var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, hp_field: hp.value });
       // no-cors: Google Apps Script sender ikke de CORS-headere, browseren kræver for at læse svaret.
       // Besvarelsen når frem, men svaret kan ikke læses – derfor regnes et gennemført kald som succes.
       fetch(URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
         .then(function () {
           while (box.firstChild) box.removeChild(box.firstChild);
-          box.appendChild(el('h2', null, 'Tak – rapporten er på vej'));
-          box.appendChild(el('p', null, 'Rapporten er sendt til ' + em + '. Kan du ikke se den inden for et par minutter, så tjek dit spamfilter.'));
+          box.appendChild(el('h2', null, L.thanks));
+          box.appendChild(el('p', null, L.sent(em)));
           box.appendChild(recsList(r));
         })
         .catch(function () {
           send.disabled = false;
-          msg.textContent = 'Noget gik galt. Prøv igen, eller skriv direkte til per@sondrupcxo.dk.';
+          msg.textContent = L.err;
         });
     };
     box.appendChild(f);

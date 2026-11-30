@@ -17,54 +17,79 @@ if not cfg.exists():
 (root / 'apps-script').mkdir(exist_ok=True)
 (root / 'apps-script/Code.gs').write_text((here / 'Code.template.gs').read_text(encoding='utf8').replace('__TESTS__', data), encoding='utf8')
 
-PAGE = '''<!doctype html>
-<html lang="da">
+PAIRS = {'ai': 'ai-en', 'suveraenitet': 'sovereignty-en'}
+EN_OF = PAIRS; DA_OF = {v: k for k, v in PAIRS.items()}
+
+def url(t):
+    return f"https://sondrupcxo.dk/en/{t['slug']}.html" if t.get('lang') == 'en' else f"https://sondrupcxo.dk/test-{t['id']}.html"
+
+def page(t):
+    en = t.get('lang') == 'en'
+    p = '../' if en else ''
+    other = TESTS[DA_OF[t['id']]] if en else TESTS[EN_OF[t['id']]]
+    da_t, en_t = (other, t) if en else (t, other)
+    og = t.get('og') or ('og-ai' if t['id'] == 'ai' else 'og-sov')
+    L = dict(lang='en' if en else 'da', locale='en_GB' if en else 'da_DK', free='Free test' if en else 'Gratis test',
+             tagline='From strategy to results' if en else 'Fra strategi til resultater', menu='Main menu' if en else 'Hovedmenu',
+             tests='Free tests' if en else 'Gratis tests', contact='Contact' if en else 'Kontakt', contactAnchor='contact' if en else 'kontakt',
+             privacy='Privacy policy' if en else 'Privatlivspolitik', privacyUrl='privacy.html' if en else 'privatliv.html',
+             cvr='CVR no.' if en else 'CVR-nr.', langLink=(f'<a class="lang" href="../test-{da_t["id"]}.html" hreflang="da" lang="da">DA</a>' if en else f'<a class="lang" href="en/{en_t["slug"]}.html" hreflang="en" lang="en">EN</a>'),
+             noscript=('The test requires JavaScript. Instead, write to' if en else 'Testen kræver JavaScript. Skriv i stedet til'))
+    return f"""<!doctype html>
+<html lang="{L['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} | Gratis test | SondrupCxO</title>
-<meta name="description" content="{intro}">
-<link rel="canonical" href="https://sondrupcxo.dk/test-{id}.html">
-<meta property="og:title" content="{title} | Gratis test | SondrupCxO">
-<meta property="og:description" content="{intro}">
+<title>{t['title']} | {L['free']} | SondrupCxO</title>
+<meta name="description" content="{t['intro']}">
+<link rel="canonical" href="{url(t)}">
+<link rel="alternate" hreflang="da" href="{url(da_t)}">
+<link rel="alternate" hreflang="en" href="{url(en_t)}">
+<link rel="alternate" hreflang="x-default" href="{url(da_t)}">
+<meta property="og:title" content="{t['title']} | {L['free']} | SondrupCxO">
+<meta property="og:description" content="{t['intro']}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SondrupCxO">
-<meta property="og:url" content="https://sondrupcxo.dk/test-{id}.html">
-<meta property="og:locale" content="da_DK">
-<meta property="og:image" content="https://sondrupcxo.dk/assets/{ogimg}.png">
+<meta property="og:url" content="{url(t)}">
+<meta property="og:locale" content="{L['locale']}">
+<meta property="og:image" content="https://sondrupcxo.dk/assets/{og}.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{p}style.css">
 </head>
 <body>
 
 <header>
 <div class="wrap bar">
-<a class="logo" href="./">Sondrup<span>CxO</span><small class="tagline">Fra strategi til resultater</small></a>
-<nav aria-label="Hovedmenu">
-<a href="./#tests">Gratis tests</a>
-<a href="./#kontakt">Kontakt</a>
+<a class="logo" href="./">Sondrup<span>CxO</span><small class="tagline">{L['tagline']}</small></a>
+<nav aria-label="{L['menu']}">
+<a href="./#tests">{L['tests']}</a>
+<a href="./#{L['contactAnchor']}">{L['contact']}</a>
+{L['langLink']}
 </nav>
 </div>
 </header>
 
-<main class="quiz" data-test="{id}" aria-live="polite">
-<noscript><p>Testen kræver JavaScript. Skriv i stedet til <a href="mailto:per@sondrupcxo.dk">per@sondrupcxo.dk</a>.</p></noscript>
+<main class="quiz" data-test="{t['id']}" aria-live="polite">
+<noscript><p>{L['noscript']} <a href="mailto:per@sondrupcxo.dk">per@sondrupcxo.dk</a>.</p></noscript>
 </main>
 
 <footer>
 <div class="wrap">
-<span>SondrupCxO · CVR-nr. 43335231 · <a href="privatliv.html">Privatlivspolitik</a></span>
+<span>SondrupCxO · {L['cvr']} 43335231 · <a href="{L['privacyUrl']}">{L['privacy']}</a></span>
 <span>© 2026 Per Sondrup</span>
 </div>
 </footer>
 
-<script src="assets/config.js"></script>
-<script src="assets/tests-data.js"></script>
-<script src="assets/quiz.js"></script>
+<script src="{p}assets/config.js"></script>
+<script src="{p}assets/tests-data.js"></script>
+<script src="{p}assets/quiz.js"></script>
 </body>
 </html>
-'''
+"""
+
+out = []
 for t in TESTS.values():
-    (root / f"test-{t['id']}.html").write_text(PAGE.format(**t, ogimg='og-ai' if t['id'] == 'ai' else 'og-sov'), encoding='utf8')
-print('ok:', ', '.join(f"test-{t['id']}.html" for t in TESTS.values()))
+    path = root / ('en/' + t['slug'] + '.html' if t.get('lang') == 'en' else f"test-{t['id']}.html")
+    path.write_text(page(t), encoding='utf8'); out.append(str(path.relative_to(root)))
+print('ok:', ', '.join(out))

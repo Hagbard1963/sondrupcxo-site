@@ -4,8 +4,14 @@
   <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/"/></url>
  <url><loc>https://sondrupcxo.dk/en/</loc><lastmod>2026-11-30</lastmod>
   <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/"/></url>
- <url><loc>https://sondrupcxo.dk/test-ai.html</loc><lastmod>2026-11-30</lastmod></url>
- <url><loc>https://sondrupcxo.dk/test-suveraenitet.html</loc><lastmod>2026-11-30</lastmod></url>
+ <url><loc>https://sondrupcxo.dk/test-ai.html</loc><lastmod>2026-11-30</lastmod>
+  <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/test-ai.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/test-ai.html"/></url>
+ <url><loc>https://sondrupcxo.dk/en/test-ai.html</loc><lastmod>2026-11-30</lastmod>
+  <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/test-ai.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/test-ai.html"/></url>
+ <url><loc>https://sondrupcxo.dk/test-suveraenitet.html</loc><lastmod>2026-11-30</lastmod>
+  <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/test-suveraenitet.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/test-sovereignty.html"/></url>
+ <url><loc>https://sondrupcxo.dk/en/test-sovereignty.html</loc><lastmod>2026-11-30</lastmod>
+  <xhtml:link rel="alternate" hreflang="da" href="https://sondrupcxo.dk/test-suveraenitet.html"/><xhtml:link rel="alternate" hreflang="en" href="https://sondrupcxo.dk/en/test-sovereignty.html"/></url>
  <url><loc>https://sondrupcxo.dk/privatliv.html</loc><lastmod>2026-11-30</lastmod></url>
  <url><loc>https://sondrupcxo.dk/en/privacy.html</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>

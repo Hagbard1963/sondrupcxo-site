@@ -52,11 +52,13 @@ function doPost(e) {
     if (mayMail(email)) {
       // GmailApp sender fra din egen Gmail-konto (SPF/DKIM/DMARC består); MailApp blev afvist af Gmail
       var html = report(T, r, name);
-      GmailApp.sendEmail(email, 'Jeres resultat: ' + r.level[1] + ' – og tre konkrete anbefalinger',
+      var subj = T.lang === 'en' ? 'Your result: ' + r.level[1] + ' – and three concrete recommendations'
+                                 : 'Jeres resultat: ' + r.level[1] + ' – og tre konkrete anbefalinger';
+      GmailApp.sendEmail(email, subj,
         html.replace(/<li[^>]*>/g, '\n- ').replace(/<br>|<\/p>|<\/h\d>|<\/tr>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\n{3,}/g, '\n\n'),
         { htmlBody: html, name: OWNER_NAME + ', SondrupCxO' });
       GmailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-        'Nyt lead: ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
+        'Nyt lead' + (T.lang === 'en' ? ' (EN)' : '') + ': ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
         name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
           r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n'));
     }
@@ -79,7 +81,7 @@ function score(T, answers) {
 }
 
 function report(T, r, name) {
-  var navy = '#1F3864', grey = '#4A5363';
+  var navy = '#1F3864', grey = '#4A5363', en = T.lang === 'en';
   var bars = r.themes.map(function (t) {
     return '<tr><td style="padding:6px 12px 6px 0;color:' + grey + ';font-size:14px">' + esc(t.name) + '</td>' +
       '<td style="width:220px;padding:6px 0"><div style="background:#E3E7EE;height:10px;border-radius:5px">' +
@@ -90,13 +92,15 @@ function report(T, r, name) {
     return '<li style="margin-bottom:10px"><b>' + esc(t.name) + ':</b> ' + esc(t.rec) + '</li>';
   }).join('');
   return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;color:#1B2333;line-height:1.5">' +
-    '<p>Hej ' + esc(name) + '</p>' +
-    '<p>Tak fordi I tog testen <b>' + esc(T.title) + '</b>. I scorede <b>' + r.pct + ' ud af 100</b> og er på niveauet <b>' + esc(r.level[1]) + '</b>.</p>' +
+    (en ? '<p>Hi ' + esc(name) + '</p>' +
+      '<p>Thank you for taking the test <b>' + esc(T.title) + '</b>. You scored <b>' + r.pct + ' out of 100</b>, which puts you at the level <b>' + esc(r.level[1]) + '</b>.</p>'
+    : '<p>Hej ' + esc(name) + '</p>' +
+      '<p>Tak fordi I tog testen <b>' + esc(T.title) + '</b>. I scorede <b>' + r.pct + ' ud af 100</b> og er på niveauet <b>' + esc(r.level[1]) + '</b>.</p>') +
     '<p style="color:' + grey + '">' + esc(r.level[2]) + '</p>' +
-    '<h3 style="color:' + navy + ';margin:24px 0 8px">Resultat pr. tema</h3><table style="border-collapse:collapse">' + bars + '</table>' +
-    '<h3 style="color:' + navy + ';margin:24px 0 8px">Jeres tre vigtigste anbefalinger</h3><ol style="padding-left:20px">' + recs + '</ol>' +
-    '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p>' +
-    '<p>Venlig hilsen</p></div>';
+    '<h3 style="color:' + navy + ';margin:24px 0 8px">' + (en ? 'Result by theme' : 'Resultat pr. tema') + '</h3><table style="border-collapse:collapse">' + bars + '</table>' +
+    '<h3 style="color:' + navy + ';margin:24px 0 8px">' + (en ? 'Your three most important recommendations' : 'Jeres tre vigtigste anbefalinger') + '</h3><ol style="padding-left:20px">' + recs + '</ol>' +
+    (en ? '<p>Would you like help with the next steps? Reply to this email, and we will find 30 minutes for a free, no-obligation conversation.</p><p>Kind regards</p></div>'
+        : '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p><p>Venlig hilsen</p></div>');
 }
 
 function mayMail(email) {
