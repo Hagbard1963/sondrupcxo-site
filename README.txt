@@ -14,7 +14,7 @@ Filer:
 
 Udestående:
   (Kontakt sker via mail til per@sondrupcxo.dk – ingen kalenderbooking)
-  - PARKERET: rapportmails til eksterne modtagere når ikke frem – slå DKIM/SPF til (Google Admin + DanDomain)
+  - LØST 30.11.2026: rapportmails sendes nu via GmailApp (MailApp blev afvist af Gmail); SPF, DKIM og DMARC er sat op
   - DNS hos DanDomain og CNAME-fil, når siden skal på sondrupcxo.dk
   - Engelske versioner af testene
 
