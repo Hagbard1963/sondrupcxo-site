@@ -126,7 +126,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .photo{flex:0 0 auto;width:240px;max-width:240px;height:auto}
   .hero .wrap{gap:40px}
 }
-@media (min-width:900px){#ydelser .side{position:sticky;top:120px;align-self:flex-start}}
+
 
 /* Samarbejdsformer */
 .forms{background:#F4F6FA;padding-top:96px}
@@ -265,3 +265,15 @@ footer a:hover{color:#fff}
 .flow h4{font-family:Manrope,sans-serif;font-size:18px;font-weight:800;color:#1F3864;margin:6px 0 6px}
 .flow p{font-size:16px;color:#4A5363}
 .src{font-size:13px;color:#8A93A3}.src a{color:#8A93A3}
+
+/* Ydelser i tre grupper */
+.svc-head{max-width:760px;margin-bottom:40px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.gcard{border:1px solid #E3E7EE;border-top:3px solid #1F3864;border-radius:4px;padding:28px;background:#fff}
+.grp-k{font-family:Manrope,sans-serif;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#3A62AA}
+.gcard h3{font-size:20px;font-weight:700;line-height:1.25;margin:6px 0 18px;color:#1F3864}
+.gcard ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.gcard li{border-top:1px solid #E3E7EE;padding-top:14px}
+.gcard h4{font-family:Manrope,sans-serif;font-size:17px;font-weight:700;color:#1B2333;margin:0 0 4px}
+.gcard p{font-size:15px;line-height:1.55;color:#4A5363;margin:0}
+.gcard .src a{color:#6B7280}
