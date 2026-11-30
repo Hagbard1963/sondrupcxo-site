@@ -21,7 +21,8 @@ var TESTS = __TESTS__;
 /** Kør denne én gang fra editoren (vælg "setup" i menuen og tryk Run). */
 function setup() {
   sheet();
-  var quota = MailApp.getRemainingDailyQuota();   // beder også om tilladelse til at sende mail
+  var me = GmailApp.getAliases();                  // beder om tilladelse til at sende via Gmail
+  var quota = MailApp.getRemainingDailyQuota();
   Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota);
 }
 
@@ -49,12 +50,15 @@ function doPost(e) {
     } finally { lock.releaseLock(); }
 
     if (mayMail(email)) {
-      MailApp.sendEmail({ to: email, subject: 'Jeres resultat: ' + r.level[1] + ' – og tre konkrete anbefalinger',
-        htmlBody: report(T, r, name), name: OWNER_NAME + ', SondrupCxO' });
-      MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(),
-        subject: 'Nyt lead: ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
-        body: name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
-          r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n') });
+      // GmailApp sender fra din egen Gmail-konto (SPF/DKIM/DMARC består); MailApp blev afvist af Gmail
+      var html = report(T, r, name);
+      GmailApp.sendEmail(email, 'Jeres resultat: ' + r.level[1] + ' – og tre konkrete anbefalinger',
+        html.replace(/<li[^>]*>/g, '\n- ').replace(/<br>|<\/p>|<\/h\d>|<\/tr>/g, '\n').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\n{3,}/g, '\n\n'),
+        { htmlBody: html, name: OWNER_NAME + ', SondrupCxO' });
+      GmailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+        'Nyt lead: ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
+        name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
+          r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n'));
     }
     note('OK – gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
     return json({ ok: true });
