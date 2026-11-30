@@ -96,7 +96,7 @@ function report(T, r, name) {
     '<h3 style="color:' + navy + ';margin:24px 0 8px">Resultat pr. tema</h3><table style="border-collapse:collapse">' + bars + '</table>' +
     '<h3 style="color:' + navy + ';margin:24px 0 8px">Jeres tre vigtigste anbefalinger</h3><ol style="padding-left:20px">' + recs + '</ol>' +
     '<p>Vil I have hjælp til de næste skridt? Svar på denne mail, så finder vi 30 minutter til en gratis og uforpligtende snak.</p>' +
-    '<p>Venlig hilsen<br>' + OWNER_NAME + '<br>SondrupCxO · +45 2514 6381 · <a href="https://sondrupcxo.dk">sondrupcxo.dk</a></p></div>';
+    '<p>Venlig hilsen<br>' + OWNER_NAME + '</p></div>';
 }
 
 function mayMail(email) {
