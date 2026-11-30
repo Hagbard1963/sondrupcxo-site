@@ -132,8 +132,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* Bestyrelsesliste */
 .group{font-size:13px!important;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#3A62AA;margin-top:8px!important}
 .col .board{margin-top:-10px}
-.asnet{display:inline-block;margin-top:8px;font-size:15px;color:#4A5363;text-decoration:none;border:1px solid #E3E7EE;border-radius:999px;padding:10px 18px;align-self:flex-start}
-.asnet strong{color:#1F3864}
+.asnet{display:inline-flex;align-items:center;gap:16px;margin-top:12px;color:#4A5363;text-decoration:none;border:1px solid #E3E7EE;border-radius:12px;padding:14px 22px 14px 16px;align-self:flex-start;background:#fff}
+.asnet img{display:block;width:56px;height:auto}
+.asnet-txt{display:flex;flex-direction:column;line-height:1.35;font-size:14px}
+.asnet-txt span:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6B7280}
+.asnet strong{color:#1F3864;font-size:17px}
 .asnet:hover{border-color:#1F3864}
 
 /* Ydelse med to trin */
