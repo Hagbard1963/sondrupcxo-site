@@ -29,6 +29,8 @@ Per Sondrup er ikke udvikler, revisor, advokat, marketingbureau eller turnaround
 - [Home (English)](https://sondrupcxo.dk/en/)
 - [Gratis test: AI-parathed](https://sondrupcxo.dk/test-ai.html)
 - [Gratis test: Digital suverænitet](https://sondrupcxo.dk/test-suveraenitet.html)
+- [Indsigter (artikler)](https://sondrupcxo.dk/indsigter/)
+- [Fra idé til CRM-system på en eftermiddag](https://sondrupcxo.dk/indsigter/crm-paa-en-eftermiddag.html)
 - [Privatlivspolitik](https://sondrupcxo.dk/privatliv.html)
 
 ## Kontakt

@@ -9,6 +9,9 @@ Filer:
   style.css         Farver og layout (fælles)
   favicon.svg       Ikon i browserfanen
   per-sondrup.jpg   Portræt
+  indsigter/       Artikler bygget videre fra LinkedIn-opslag. Ny artikel: kopiér en eksisterende
+                    fil, ret teksten, tilføj et kort øverst i indsigter/index.html, opdater
+                    "Seneste indsigt" på forsiden, sitemap.xml og llms.txt.
   privatliv.html    Privatlivspolitik (dansk) – en/privacy.html er den engelske
   fonts/            Skrifttyper (Inter og Manrope) hostet lokalt af hensyn til GDPR
 
