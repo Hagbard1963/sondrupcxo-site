@@ -41,13 +41,13 @@ def page(t):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t['title']} | {L['free']} | SondrupCxO</title>
-<meta name="description" content="{t['intro']}">
+<meta name="description" content="{t.get('meta', t['intro'])}">
 <link rel="canonical" href="{url(t)}">
 <link rel="alternate" hreflang="da" href="{url(da_t)}">
 <link rel="alternate" hreflang="en" href="{url(en_t)}">
 <link rel="alternate" hreflang="x-default" href="{url(da_t)}">
 <meta property="og:title" content="{t['title']} | {L['free']} | SondrupCxO">
-<meta property="og:description" content="{t['intro']}">
+<meta property="og:description" content="{t.get('meta', t['intro'])}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SondrupCxO">
 <meta property="og:url" content="{url(t)}">

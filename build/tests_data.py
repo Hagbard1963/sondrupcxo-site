@@ -5,6 +5,7 @@ AI = {
   "id": "ai",
   "title": "Hvor AI-parat er jeres virksomhed?",
   "intro": "10 spørgsmål · under 3 minutter. Svar så ærligt som muligt – der er ingen rigtige eller forkerte svar.",
+  "meta": "Gratis test: Hvor AI-parat er jeres virksomhed? Få jeres score og konkrete næste skridt for AI i en SMV – 10 spørgsmål, under 3 minutter.",
   "scoreLabel": "AI-parathed",
   "themes": [
     {"name": "Strategi og ledelse", "rec": "Udpeg en ansvarlig, og vælg tre konkrete anvendelser med mål for de næste 90 dage."},
@@ -37,6 +38,7 @@ SOV = {
   "id": "suveraenitet",
   "title": "Hvor afhængige er I af udenlandske leverandører?",
   "intro": "8 spørgsmål · under 3 minutter. Et afhængighedstjek for digital suverænitet – se jeres risikoprofil, og om I har en plan B.",
+  "meta": "Gratis test: Hvor afhængige er I af udenlandske it-leverandører? Se jeres risikoprofil for digital suverænitet, og om I har en plan B. Under 3 minutter.",
   "scoreLabel": "Robusthed",
   "themes": [
     {"name": "Overblik", "rec": "Lav en liste over jeres 10 mest kritiske systemer med leverandør, land og hvem der ejer relationen."},
@@ -65,6 +67,7 @@ AI_EN = {
   "id": "ai-en", "lang": "en", "slug": "test-ai", "og": "og-ai-en",
   "title": "How AI-ready is your company?",
   "intro": "10 questions · under 3 minutes. Answer as honestly as you can – there are no right or wrong answers.",
+  "meta": "Free test: How AI-ready is your company? Get your score and concrete next steps for AI in an SME – 10 questions, under 3 minutes.",
   "scoreLabel": "AI readiness",
   "themes": [
     {"name": "Strategy and leadership", "rec": "Appoint an owner and choose three concrete use cases with targets for the next 90 days."},
@@ -97,6 +100,7 @@ SOV_EN = {
   "id": "sovereignty-en", "lang": "en", "slug": "test-sovereignty", "og": "og-sov-en",
   "title": "How dependent are you on foreign suppliers?",
   "intro": "8 questions · under 3 minutes. A digital sovereignty dependency check – see your risk profile and whether you have a plan B.",
+  "meta": "Free test: How dependent is your company on foreign IT suppliers? See your digital sovereignty risk profile and whether you have a plan B.",
   "scoreLabel": "Resilience",
   "themes": [
     {"name": "Overview", "rec": "List your 10 most critical systems with supplier, country and who owns the relationship."},
