@@ -319,3 +319,5 @@ footer a:hover{color:#fff}
 .article figure{margin:28px 0 8px}
 .article figure img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 2px 16px rgba(22,41,74,.12)}
 .article figcaption{font-size:15px;color:#5B6472;margin-top:10px}
+.article figure.narrow img{max-width:544px;margin:0 auto}
+.article figure.narrow figcaption{text-align:center}
