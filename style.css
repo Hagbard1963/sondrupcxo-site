@@ -316,3 +316,6 @@ footer a:hover{color:#fff}
 .insights .test h2 a:hover{color:#3A62AA}
 @media (max-width:640px){.article,.insights{padding:48px 20px 72px}.article .cta{padding:24px 20px}}
 .article ul+p,.article ol+p{margin-top:16px}
+.article figure{margin:28px 0 8px}
+.article figure img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 2px 16px rgba(22,41,74,.12)}
+.article figcaption{font-size:15px;color:#5B6472;margin-top:10px}
