@@ -27,6 +27,7 @@ Per Sondrup er ikke udvikler, revisor, advokat, marketingbureau eller turnaround
 ## Sider
 - [Forside (dansk)](https://sondrupcxo.dk/)
 - [Home (English)](https://sondrupcxo.dk/en/)
+- [AI og digitalisering](https://sondrupcxo.dk/ai.html)
 - [Bestyrelse og advisory board](https://sondrupcxo.dk/bestyrelse.html)
 - [Gratis test: AI-parathed](https://sondrupcxo.dk/test-ai.html)
 - [Gratis test: Digital suverænitet](https://sondrupcxo.dk/test-suveraenitet.html)
