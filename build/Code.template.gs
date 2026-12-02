@@ -13,12 +13,18 @@
  * så nye eller rettede tests virker uden at scriptet skal kopieres igen.
  * Kopien i TESTS nedenfor bruges kun, hvis hjemmesiden ikke kan nås.
  *
+ * GDPR: Leads slettes automatisk 12 måneder efter, at testen blev taget (jf.
+ * privatlivspolitikken). Skriv noget i kolonnen "Behold (kunde)" ud for et lead, der er
+ * blevet til et samarbejde, så bliver det ikke slettet. Rutinen kører hver nat og
+ * sættes op af setup(). Linjer i fanen "Log" slettes efter samme regel.
+ *
  * Genereret fra build/tests_data.py – ret spørgsmål og tekster dér.
  */
 
 var OWNER_NAME = 'Per Sondrup';
 var SHEET_ID = '1sRG9PHmUOc4SSWJ8i49u7PoYNG4lpMaCTPfY2GF__kU';   // regnearket "SondrupCxO - leads fra test"
 var MAX_MAILS_PER_DAY = 100;
+var RETENTION_MONTHS = 12;                          // jf. privatlivspolitikken
 var SIGNATURE = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#1B2333;margin-top:8px"><tr><td>' +
   '<b style="font-size:14px;color:#1F3864">Per Sondrup</b><br>' +
   'Rådgiver og bestyrelsesmedlem<br>' +
@@ -57,7 +63,41 @@ function setup() {
   Logger.log('Tests fundet: ' + Object.keys(t).join(', '));
   var me = GmailApp.getAliases();                  // beder om tilladelse til at sende via Gmail
   var quota = MailApp.getRemainingDailyQuota();
-  Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota);
+  // Natlig sletning af gamle leads – oprettes kun én gang
+  var has = ScriptApp.getProjectTriggers().some(function (tr) { return tr.getHandlerFunction() === 'deleteOldLeads'; });
+  if (!has) ScriptApp.newTrigger('deleteOldLeads').timeBased().everyDays(1).atHour(3).inTimezone('Europe/Copenhagen').create();
+  var n = deleteOldLeads();
+  Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota +
+    '. Natlig GDPR-sletning er sat op' + (has ? ' (fandtes i forvejen)' : '') + '. Slettet nu: ' + n + ' gamle leads.');
+}
+
+/**
+ * Sletter leads (og loglinjer), der er ældre end RETENTION_MONTHS måneder.
+ * Leads med noget i kolonnen "Behold (kunde)" springes over.
+ * Kører automatisk hver nat kl. 3 – kan også køres manuelt fra editoren.
+ */
+function deleteOldLeads() {
+  var cutoff = new Date();
+  cutoff.setMonth(cutoff.getMonth() - RETENTION_MONTHS);
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  var deleted = 0, logDeleted = 0;
+  try {
+    var sh = sheet();
+    var rows = sh.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {       // nedefra, så rækkenumrene ikke flytter sig
+      var t = rows[i][0], keep = String(rows[i][11] || '').trim();
+      if (t instanceof Date && t < cutoff && !keep) { sh.deleteRow(i + 1); deleted++; }
+    }
+    var log = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Log');
+    if (log && log.getLastRow() > 0) {
+      var lr = log.getDataRange().getValues();
+      for (var j = lr.length - 1; j >= 0; j--) {
+        if (lr[j][0] instanceof Date && lr[j][0] < cutoff) { log.deleteRow(j + 1); logDeleted++; }
+      }
+    }
+  } finally { lock.releaseLock(); }
+  if (deleted || logDeleted) note('GDPR-sletning: ' + deleted + ' leads og ' + logDeleted + ' loglinjer ældre end ' + RETENTION_MONTHS + ' måneder');
+  return deleted;
 }
 
 function doPost(e) {
@@ -155,10 +195,10 @@ function sheet() {
   var sh = ss.getSheetByName('Leads');
   if (!sh) {
     sh = ss.insertSheet('Leads');
-    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke', 'Kundelink']);
+    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke', 'Kundelink', 'Behold (kunde)']);
     sh.setFrozenRows(1);
-  } else if (!sh.getRange(1, 11).getValue()) {
-    sh.getRange(1, 11).setValue('Kundelink');      // tilføjes til et eksisterende ark
+  } else if (!sh.getRange(1, 11).getValue() || !sh.getRange(1, 12).getValue()) {
+    sh.getRange(1, 11, 1, 2).setValues([['Kundelink', 'Behold (kunde)']]);   // tilføjes til et eksisterende ark
   }
   return sh;
 }
