@@ -9,12 +9,22 @@
  * vilkårligt indhold. Der er desuden en spærre på gentagne mails til samme
  * adresse og et dagligt loft over antal mails.
  *
+ * Testene hentes fra https://sondrupcxo.dk/assets/tests-data.json (gemmes i en time),
+ * så nye eller rettede tests virker uden at scriptet skal kopieres igen.
+ * Kopien i TESTS nedenfor bruges kun, hvis hjemmesiden ikke kan nås.
+ *
+ * GDPR: Leads slettes automatisk 12 måneder efter, at testen blev taget (jf.
+ * privatlivspolitikken). Skriv noget i kolonnen "Behold (kunde)" ud for et lead, der er
+ * blevet til et samarbejde, så bliver det ikke slettet. Rutinen kører hver nat og
+ * sættes op af setup(). Linjer i fanen "Log" slettes efter samme regel.
+ *
  * Genereret fra build/tests_data.py – ret spørgsmål og tekster dér.
  */
 
 var OWNER_NAME = 'Per Sondrup';
 var SHEET_ID = '1sRG9PHmUOc4SSWJ8i49u7PoYNG4lpMaCTPfY2GF__kU';   // regnearket "SondrupCxO - leads fra test"
 var MAX_MAILS_PER_DAY = 100;
+var RETENTION_MONTHS = 12;                          // jf. privatlivspolitikken
 var SIGNATURE = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#1B2333;margin-top:8px"><tr><td>' +
   '<b style="font-size:14px;color:#1F3864">Per Sondrup</b><br>' +
   'Rådgiver og bestyrelsesmedlem<br>' +
@@ -23,6 +33,7 @@ var SIGNATURE = '<table cellpadding="0" cellspacing="0" border="0" style="font-f
   '<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none"><img src="https://sondrupcxo.dk/assets/linkedin.png" width="16" height="16" alt="LinkedIn" style="vertical-align:-3px;border:0"></a>&nbsp;<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none">linkedin.com/in/sondrup</a>' +
   '</td></tr></table>';
 
+var TESTS_URL = 'https://sondrupcxo.dk/assets/tests-data.json';
 var TESTS = {
  "ai": {
   "id": "ai",
@@ -298,6 +309,893 @@ var TESTS = {
     100,
     "Robust",
     "I har styr på afhængighederne og et beredskab. Hold overblikket opdateret, og test planen jævnligt."
+   ]
+  ]
+ },
+ "bestyrelse": {
+  "id": "bestyrelse",
+  "title": "Er I klar til en bestyrelse eller et advisory board?",
+  "intro": "10 spørgsmål · under 3 minutter. For ejerledere, der overvejer at styrke ledelsen udefra. Svar så ærligt som muligt – der er ingen rigtige eller forkerte svar.",
+  "scoreLabel": "Bestyrelsesparathed",
+  "themes": [
+   {
+    "name": "Ambition og ejerrolle",
+    "rec": "Skriv ned, hvor virksomheden skal være om 3–5 år, og hvilke beslutninger kun du som ejer kan træffe. Det er grundlaget for at vælge mellem advisory board og bestyrelse."
+   },
+   {
+    "name": "Sparring og beslutninger",
+    "rec": "Find én erfaren ekstern sparringspartner, og hold fire faste møder det næste år. Det er den billigste måde at teste, om et board giver værdi."
+   },
+   {
+    "name": "Økonomi og rapportering",
+    "rec": "Indfør en månedlig rapport på én side med resultat, likviditet og 3–5 nøgletal mod budget. Uden den har et board intet at arbejde med."
+   },
+   {
+    "name": "Strategi og risiko",
+    "rec": "Saml strategien i en plan med mål, ansvarlige og datoer, og list de fem største risici. Det bliver den første dagsorden for et board."
+   },
+   {
+    "name": "Åbenhed og tid",
+    "rec": "Afsæt tid til at forberede møderne, og beslut, hvad du vil udfordres på. Et board virker kun, hvis ejeren vil lytte."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Hvad er ambitionen for virksomheden de næste 3–5 år?",
+    [
+     "At fastholde det, vi har",
+     "At vokse stille og roligt",
+     "Markant vækst, fx nye markeder eller produkter",
+     "Markant vækst, kapitalrejsning eller ejerskifte"
+    ]
+   ],
+   [
+    0,
+    "Hvor meget hviler på dig som ejer og direktør?",
+    [
+     "Næsten alt går gennem mig",
+     "Det meste – især salg og de store beslutninger",
+     "En del er lagt ud til en ledergruppe",
+     "Ledergruppen driver hverdagen, jeg fokuserer på retningen"
+    ]
+   ],
+   [
+    1,
+    "Hvem sparrer du med om de store beslutninger?",
+    [
+     "Ingen – jeg tager dem selv",
+     "Familie, venner eller revisor",
+     "En fast sparringspartner eller et netværk",
+     "Et advisory board eller en bestyrelse med eksterne medlemmer"
+    ]
+   ],
+   [
+    1,
+    "Hvordan fungerer jeres bestyrelse i dag?",
+    [
+     "Vi har ingen",
+     "Den er formel – ejer og familie",
+     "Der er et eksternt medlem, men vi mødes sjældent",
+     "Eksterne medlemmer, fast mødeplan og årshjul"
+    ]
+   ],
+   [
+    2,
+    "Hvor ofte følger I op på økonomien?",
+    [
+     "Når årsregnskabet kommer",
+     "Kvartalsvis via bogholderen",
+     "Månedligt med resultat og likviditet",
+     "Månedligt med budget, prognose og nøgletal"
+    ]
+   ],
+   [
+    2,
+    "Har I et budget, som I styrer efter?",
+    [
+     "Nej",
+     "Det ligger i hovedet",
+     "Ja, men vi følger sjældent op",
+     "Ja, og vi forklarer afvigelserne løbende"
+    ]
+   ],
+   [
+    3,
+    "Har I en skriftlig strategi?",
+    [
+     "Nej",
+     "Den ligger i hovedet på ejeren",
+     "Ja, men den bliver ikke fulgt op",
+     "Ja, med mål, handlingsplan og opfølgning"
+    ]
+   ],
+   [
+    3,
+    "Kender I jeres største risici, fx nøglepersoner, store kunder eller teknologi?",
+    [
+     "Det har vi ikke kigget på",
+     "Vi kender dem, men har ingen plan",
+     "Vi har drøftet dem i ledelsen",
+     "De er kortlagt og følges op"
+    ]
+   ],
+   [
+    4,
+    "Hvordan har du det med at lade eksterne kigge dig i kortene?",
+    [
+     "Det har jeg svært ved",
+     "Det afhænger af, hvem det er",
+     "Fint, hvis det skaber værdi",
+     "Jeg vil gerne udfordres"
+    ]
+   ],
+   [
+    4,
+    "Hvor meget tid kan du afsætte til at forberede og deltage i møder?",
+    [
+     "Næsten ingen",
+     "Et par timer i kvartalet",
+     "En halv dag i kvartalet",
+     "En dag i kvartalet eller mere"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    35,
+    "Start med sparring",
+    "Der er sandsynligvis brug for et blik udefra, men grundlaget for et board mangler. Begynd med fast sparring og en enkel månedsrapport – så er I klar om 6–12 måneder."
+   ],
+   [
+    65,
+    "Klar til et advisory board",
+    "I har det vigtigste på plads. Et advisory board med 2–3 eksterne kan give sparring på strategi og vækst – uden juridisk ansvar og med lav risiko for jer."
+   ],
+   [
+    100,
+    "Klar til en professionel bestyrelse",
+    "I har ambitionen, tallene og åbenheden. En bestyrelse med eksterne medlemmer kan styrke beslutningerne og gøre jer klar til kapital eller ejerskifte."
+   ]
+  ]
+ },
+ "gtm": {
+  "id": "gtm",
+  "title": "Go-to-market-tjek: Hvor skarpt er jeres salg?",
+  "intro": "10 spørgsmål · under 3 minutter. Målgruppe, budskab, pris, pipeline og kanaler – se hvor salget kan blive skarpere.",
+  "scoreLabel": "GTM-modenhed",
+  "themes": [
+   {
+    "name": "Målgruppe og fokus",
+    "rec": "Beskriv jeres ideelle kunde på én side – branche, størrelse, behov og hvem der køber – og vælg højst to segmenter at satse på det næste år."
+   },
+   {
+    "name": "Budskab og værdi",
+    "rec": "Formulér på tre linjer, hvorfor kunden skal vælge jer, set fra kundens gevinst. Spørg de næste fem vundne og tabte kunder, hvorfor."
+   },
+   {
+    "name": "Pris",
+    "rec": "Gennemgå jeres priser ud fra den værdi, kunden får, og lav en fast årlig prisregulering."
+   },
+   {
+    "name": "Pipeline og prognose",
+    "rec": "Brug ét CRM med faste salgsfaser, og hold et ugentligt pipelinemøde på 30 minutter."
+   },
+   {
+    "name": "Kanaler og robusthed",
+    "rec": "Gør salget mindre personafhængigt: Beskriv salgsprocessen, og byg mindst én kanal ud over ejerens netværk, fx partnere eller målrettet marketing."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Hvor præcist kan I beskrive jeres ideelle kunde?",
+    [
+     "Vi sælger til alle, der vil købe",
+     "Vi har en fornemmelse",
+     "Vi har beskrevet branche og størrelse",
+     "Vi har en klar profil og siger nej til dem, der ikke passer"
+    ]
+   ],
+   [
+    0,
+    "Hvor mange markeder eller segmenter satser I aktivt på?",
+    [
+     "Mange – vi tager det, der kommer",
+     "4–5 på én gang",
+     "2–3 prioriterede",
+     "1–2 med en klar plan for hvert"
+    ]
+   ],
+   [
+    1,
+    "Kan jeres sælgere på 30 sekunder forklare, hvorfor kunden skal vælge jer?",
+    [
+     "Nej",
+     "Hver sælger har sin egen version",
+     "Ja, men det handler mest om produktet",
+     "Ja, med fokus på kundens gevinst"
+    ]
+   ],
+   [
+    1,
+    "Ved I, hvorfor I vinder og taber ordrer?",
+    [
+     "Nej",
+     "Vi har en fornemmelse",
+     "Vi spørger af og til",
+     "Ja, vi følger systematisk op"
+    ]
+   ],
+   [
+    2,
+    "Hvordan fastsætter I jeres priser?",
+    [
+     "Kostpris plus avance",
+     "Vi følger konkurrenterne",
+     "Vi tilpasser fra kunde til kunde",
+     "Efter den værdi, kunden får"
+    ]
+   ],
+   [
+    2,
+    "Hvornår har I sidst hævet priserne?",
+    [
+     "Kan ikke huske det",
+     "For mere end to år siden",
+     "Inden for de sidste to år",
+     "Vi regulerer fast hvert år"
+    ]
+   ],
+   [
+    3,
+    "Hvor har I overblik over salgsmulighederne?",
+    [
+     "I hovedet og i mailen",
+     "I et regneark",
+     "I et CRM, men det er ikke opdateret",
+     "I et CRM, som bruges og følges op ugentligt"
+    ]
+   ],
+   [
+    3,
+    "Hvor sikkert kan I forudsige salget de næste tre måneder?",
+    [
+     "Slet ikke",
+     "Groft",
+     "Ret præcist",
+     "Præcist – og vi følger op på afvigelser"
+    ]
+   ],
+   [
+    4,
+    "Hvor kommer nye kunder primært fra?",
+    [
+     "Tilfældige henvendelser",
+     "Ejerens netværk",
+     "En fast salgsindsats",
+     "Flere kanaler – eget salg, partnere og marketing – som vi måler på"
+    ]
+   ],
+   [
+    4,
+    "Hvor afhængigt er salget af én person?",
+    [
+     "Næsten fuldstændig",
+     "Meget",
+     "Noget",
+     "Salget kører uden en bestemt person"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    30,
+    "Tilfældigt salg",
+    "Salget lever af henvendelser og ejerens netværk. Det kan holde en tid, men ikke skalere. Start med at vælge målgruppe og budskab."
+   ],
+   [
+    55,
+    "Ejerdrevet",
+    "Der er gang i salget, men det hviler på få personer og mavefornemmelse. Næste skridt er fokus, en fælles salgsproces og et rigtigt pipelineoverblik."
+   ],
+   [
+    80,
+    "Struktureret",
+    "I har styr på grundelementerne. Nu handler det om at skærpe pris og budskab og bygge flere kanaler, så væksten ikke afhænger af enkeltpersoner."
+   ],
+   [
+    100,
+    "Klar til at skalere",
+    "Jeres go-to-market er skarpt. Fokus er nye markeder og partnere – og at holde disciplinen, når I vokser."
+   ]
+  ]
+ },
+ "strategi": {
+  "id": "strategi",
+  "title": "Fra strategi til resultater: Lever jeres strategi?",
+  "intro": "10 spørgsmål · under 3 minutter. Retning, prioritering, ansvar og opfølgning – se om strategien driver hverdagen eller ligger i en skuffe.",
+  "scoreLabel": "Eksekveringskraft",
+  "themes": [
+   {
+    "name": "Retning",
+    "rec": "Formulér på én side, hvor I skal hen om tre år, og hvorfor. Hele ledelsen skal kunne sige det med de samme ord."
+   },
+   {
+    "name": "Prioritering",
+    "rec": "Skær ned til 3–4 strategiske indsatser, og beslut aktivt, hvad I holder op med."
+   },
+   {
+    "name": "Handlingsplan og ansvar",
+    "rec": "Giv hver indsats en navngiven ansvarlig, en deadline og et budget i både kroner og timer."
+   },
+   {
+    "name": "Opfølgning",
+    "rec": "Hold et månedligt strategimøde med fast dagsorden og 3–5 nøgletal, der viser fremdriften."
+   },
+   {
+    "name": "Forankring",
+    "rec": "Fortæl medarbejderne, hvad strategien betyder for netop deres arbejde – og følg op på det."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Kan ledelsen forklare, hvor virksomheden skal hen de næste tre år?",
+    [
+     "Nej",
+     "Hver har sin egen version",
+     "Ja, i store træk",
+     "Ja, med samme mål og de samme ord"
+    ]
+   ],
+   [
+    0,
+    "Hvornår har I sidst arbejdet med strategien?",
+    [
+     "Aldrig formelt",
+     "For mere end tre år siden",
+     "Inden for de sidste tre år",
+     "Vi justerer den hvert år"
+    ]
+   ],
+   [
+    1,
+    "Hvor mange strategiske indsatser kører I samtidig?",
+    [
+     "Det ved vi ikke",
+     "Mange – alt er vigtigt",
+     "5–7",
+     "3–4 klart prioriterede"
+    ]
+   ],
+   [
+    1,
+    "Har I besluttet, hvad I ikke vil gøre?",
+    [
+     "Nej",
+     "Det sker af sig selv",
+     "Delvist",
+     "Ja, og vi siger nej til det"
+    ]
+   ],
+   [
+    2,
+    "Har hver indsats en navngiven ansvarlig og en deadline?",
+    [
+     "Nej",
+     "Nogle",
+     "De fleste",
+     "Alle"
+    ]
+   ],
+   [
+    2,
+    "Er der afsat penge og tid til indsatserne?",
+    [
+     "Nej – det skal ske ved siden af",
+     "Lidt",
+     "Ja, i budgettet",
+     "Ja, i både budget og kalender"
+    ]
+   ],
+   [
+    3,
+    "Hvor ofte følger ledelsen op på strategien?",
+    [
+     "Aldrig",
+     "En gang om året",
+     "Hvert kvartal",
+     "Hver måned med fast dagsorden"
+    ]
+   ],
+   [
+    3,
+    "Måler I fremdriften med konkrete nøgletal?",
+    [
+     "Nej",
+     "Kun økonomien",
+     "Nogle indsatser har mål",
+     "Ja, alle indsatser har mål, vi følger"
+    ]
+   ],
+   [
+    4,
+    "Kender medarbejderne strategien?",
+    [
+     "Nej",
+     "Lederne gør",
+     "De fleste har hørt om den",
+     "Ja, og de ved, hvad den betyder for deres arbejde"
+    ]
+   ],
+   [
+    4,
+    "Hvad skete der med jeres sidste strategi?",
+    [
+     "Vi har ikke haft en",
+     "Den endte i en skuffe",
+     "Noget blev gennemført",
+     "Den blev gennemført og fulgt op"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    35,
+    "Uden fælles retning",
+    "Virksomheden drives af dagligdagen. Det første skridt er at blive enige i ledelsen om, hvor I skal hen – og hvad I ikke skal."
+   ],
+   [
+    65,
+    "Plan uden motor",
+    "Retningen er der, men den bliver ikke til handling. Det mangler typisk ejere, prioritering og en fast opfølgning."
+   ],
+   [
+    100,
+    "Strategi i drift",
+    "Strategien styrer hverdagen. Hold disciplinen, og justér hvert år, så den følger markedet."
+   ]
+  ]
+ },
+ "kapital": {
+  "id": "kapital",
+  "title": "Er I klar til at rejse kapital?",
+  "intro": "10 spørgsmål · under 3 minutter. For vækstvirksomheder, der overvejer investorer, fonde eller offentlige midler.",
+  "scoreLabel": "Investorparathed",
+  "themes": [
+   {
+    "name": "Forretning og marked",
+    "rec": "Dokumentér, at kunderne vil betale, og lav en markedsberegning med kilder. Det er det første, en investor spørger om."
+   },
+   {
+    "name": "Team og rådgivere",
+    "rec": "Find de kompetencer, teamet mangler, og knyt 1–2 erfarne rådgivere til, som investorer har tillid til."
+   },
+   {
+    "name": "Tal og plan",
+    "rec": "Lav et budget for tre år med tydelige antagelser, og kobl kapitalbehovet til milepæle, der løfter værdien."
+   },
+   {
+    "name": "Pitch og orden i selskabet",
+    "rec": "Byg en pitch på 10 minutter, test den på venlige investorer, og få ejeraftale og rettigheder på plads før due diligence."
+   },
+   {
+    "name": "Valg af kapital",
+    "rec": "Afklar, om I skal bruge business angels, fonde, venturekapital eller offentlige midler – og hvor meget ejerskab I vil afgive."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Hvor godt kan I dokumentere, at kunderne vil betale?",
+    [
+     "Det kan vi ikke endnu",
+     "Pilotkunder eller tilkendegivelser",
+     "Betalende kunder",
+     "Betalende kunder og voksende omsætning"
+    ]
+   ],
+   [
+    0,
+    "Kan I vise, hvor stort jeres marked er?",
+    [
+     "Det har vi ikke regnet på",
+     "Vi har et gæt",
+     "Ja, med en beregning og kilder",
+     "Ja, og vi ved, hvordan vi vinder vores andel"
+    ]
+   ],
+   [
+    1,
+    "Hvordan ser teamet ud?",
+    [
+     "Én stifter",
+     "Stiftere med samme profil",
+     "Et team, der dækker både produkt og salg",
+     "Et komplet team med erfaring fra lignende vækst"
+    ]
+   ],
+   [
+    1,
+    "Har I en bestyrelse eller rådgivere, som investorer tager seriøst?",
+    [
+     "Nej",
+     "Familie og venner",
+     "En eller to erfarne rådgivere",
+     "Ja, med erfaring fra vækst og kapitalrejsning"
+    ]
+   ],
+   [
+    2,
+    "Har I et budget og en prognose for de næste tre år?",
+    [
+     "Nej",
+     "Et groft overslag",
+     "Ja, med antagelser",
+     "Ja, med scenarier og en klar plan for pengene"
+    ]
+   ],
+   [
+    2,
+    "Ved I, hvor meget kapital I skal bruge, og hvad den skal gå til?",
+    [
+     "Nej",
+     "Et beløb, men ikke fordelt",
+     "Ja, fordelt på aktiviteter",
+     "Ja, koblet til milepæle, der løfter værdien"
+    ]
+   ],
+   [
+    3,
+    "Har I en pitch, der kan præsenteres på 10 minutter?",
+    [
+     "Nej",
+     "Et udkast",
+     "Ja, men den er ikke testet",
+     "Ja, og den er testet over for investorer"
+    ]
+   ],
+   [
+    3,
+    "Er selskabsforholdene på plads – ejerskab, aftaler og rettigheder?",
+    [
+     "Det ved vi ikke",
+     "Der er løse ender",
+     "Det meste er på plads",
+     "Ja, med ejeraftale og styr på rettighederne"
+    ]
+   ],
+   [
+    4,
+    "Ved I, hvilken type kapital der passer til jer?",
+    [
+     "Nej",
+     "Vi tænker „en investor“, men ikke hvilken type",
+     "Vi kender forskel på business angels, fonde, VC og offentlige midler",
+     "Ja, og vi har en liste over relevante investorer"
+    ]
+   ],
+   [
+    4,
+    "Har I en holdning til, hvor meget ejerskab og indflydelse I vil afgive?",
+    [
+     "Det har vi ikke tænkt over",
+     "Helst ingen",
+     "En minoritet, hvis prisen er rigtig",
+     "Ja, til ejerandel, værdiansættelse og bestyrelsespladser"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    35,
+    "For tidligt",
+    "Det er for tidligt at gå til investorer – et nej nu kan lukke døre senere. Brug tiden på kunder, team og tal, og overvej softfunding eller offentlige midler som første skridt."
+   ],
+   [
+    65,
+    "Næsten klar",
+    "Historien er der, men materialet og tallene skal skærpes. Med 2–3 måneders forberedelse kan I gå til de rigtige investorer med en stærk sag."
+   ],
+   [
+    100,
+    "Investorklar",
+    "I har det, investorer kigger efter. Fokus er nu at vælge de rette investorer, styre processen og forhandle vilkår, der passer til jeres plan."
+   ]
+  ]
+ },
+ "it-valg": {
+  "id": "it-valg",
+  "title": "Er I klar til at vælge et nyt it-system?",
+  "intro": "10 spørgsmål · under 3 minutter. Før I vælger ERP, CRM, kassesystem eller anden kritisk software – se hvor risikoen ligger.",
+  "scoreLabel": "Parathed til leverandørvalg",
+  "themes": [
+   {
+    "name": "Behov og mål",
+    "rec": "Beskriv, hvad det nye system skal forbedre, med målbare mål, og inddrag de brugere, der skal leve med det."
+   },
+   {
+    "name": "Krav og vurdering",
+    "rec": "Lav en kravspecifikation med prioriterede krav, og sammenlign leverandørerne i en vægtet model med scenarier fra jeres egen hverdag."
+   },
+   {
+    "name": "Marked og afhængighed",
+    "rec": "Afdæk markedet bredt, og vurder hver leverandørs hjemland, dataplacering og mulighed for at komme ud igen."
+   },
+   {
+    "name": "Økonomi og kontrakt",
+    "rec": "Regn den samlede pris over fem år, og stil egne krav til SLA, dataudlevering, prisregulering og opsigelse."
+   },
+   {
+    "name": "Implementering",
+    "rec": "Udpeg en projektleder med tid og mandat, og planlæg datakonvertering, uddannelse og overgang, før kontrakten underskrives."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Hvorfor skal I have et nyt system?",
+    [
+     "Det har vi ikke formuleret",
+     "Det gamle er forældet",
+     "Vi har konkrete problemer, vi vil løse",
+     "Vi har målbare mål for, hvad systemet skal forbedre"
+    ]
+   ],
+   [
+    0,
+    "Er brugerne inddraget i at beskrive behovet?",
+    [
+     "Nej",
+     "Enkelte",
+     "De vigtigste brugergrupper",
+     "Ja, alle berørte afdelinger"
+    ]
+   ],
+   [
+    1,
+    "Har I en kravspecifikation?",
+    [
+     "Nej",
+     "En ønskeliste",
+     "Ja, med krav",
+     "Ja, med prioriterede og vægtede krav"
+    ]
+   ],
+   [
+    1,
+    "Hvordan vil I sammenligne leverandørerne?",
+    [
+     "Det ved vi ikke",
+     "Demo og mavefornemmelse",
+     "Med en tjekliste",
+     "Med en vægtet model og scenarier fra vores hverdag"
+    ]
+   ],
+   [
+    2,
+    "Hvordan har I fundet leverandørerne?",
+    [
+     "Den, vi plejer at bruge",
+     "Én, der har kontaktet os",
+     "Vi har set på 2–3",
+     "Vi har afdækket markedet bredt"
+    ]
+   ],
+   [
+    2,
+    "Kender I leverandørernes hjemland, dataplacering og exitmuligheder?",
+    [
+     "Nej",
+     "Delvist",
+     "For de fleste",
+     "Ja – det indgår i vurderingen"
+    ]
+   ],
+   [
+    3,
+    "Kender I den samlede pris over fem år, inkl. licenser, tilpasning og drift?",
+    [
+     "Nej",
+     "Kun licensprisen",
+     "Et groft overslag",
+     "Ja, beregnet for alle tilbud"
+    ]
+   ],
+   [
+    3,
+    "Hvordan håndterer I kontrakten?",
+    [
+     "Vi skriver under på leverandørens",
+     "Vi læser den selv",
+     "En jurist eller rådgiver kigger på den",
+     "Vi stiller egne krav til SLA, data og opsigelse"
+    ]
+   ],
+   [
+    4,
+    "Er der en projektleder med tid til implementeringen?",
+    [
+     "Nej",
+     "Det tager vi ved siden af",
+     "Ja, men med begrænset tid",
+     "Ja, med afsat tid og mandat"
+    ]
+   ],
+   [
+    4,
+    "Har I en plan for data, uddannelse og overgang fra det gamle system?",
+    [
+     "Nej",
+     "Det sørger leverandøren for",
+     "Delvist",
+     "Ja, med tidsplan og ansvarlige"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    35,
+    "Høj risiko",
+    "I er på vej mod et valg uden et klart grundlag. Det er her, de dyre fejlkøb sker. Stop op, og få behov og krav på plads først."
+   ],
+   [
+    65,
+    "På rette vej",
+    "Det grundlæggende er der, men vurdering, kontrakt eller implementering har huller. Luk dem, før I skriver under."
+   ],
+   [
+    100,
+    "Klar til at vælge",
+    "I har et solidt grundlag. Fokus er nu forhandlingen og en stram styring af implementeringen."
+   ]
+  ]
+ },
+ "ejerskifte": {
+  "id": "ejerskifte",
+  "title": "Hvor salgsklar er jeres virksomhed?",
+  "intro": "10 spørgsmål · under 3 minutter. For ejere, der overvejer salg eller generationsskifte inden for 2–5 år. Testen er vejledende og ikke en værdiansættelse.",
+  "scoreLabel": "Salgsparathed",
+  "themes": [
+   {
+    "name": "Ejerafhængighed",
+    "rec": "Lav en liste over de opgaver, beslutninger og kunder, der kun går gennem dig, og flyt de tre vigtigste over til andre i løbet af det næste år."
+   },
+   {
+    "name": "Kunder og indtægter",
+    "rec": "Arbejd på at sprede omsætningen, så ingen kunde vejer for tungt, og gør flere aftaler tilbagevendende, fx service og abonnementer."
+   },
+   {
+    "name": "Økonomi og dokumentation",
+    "rec": "Saml regnskaber, kontrakter og nøgletal ét sted, som om en køber spurgte i morgen. Ryd op i det, der er svært at forklare."
+   },
+   {
+    "name": "Organisation og processer",
+    "rec": "Beskriv de vigtigste arbejdsgange, og udpeg og udvikl den leder, der skal føre virksomheden videre."
+   },
+   {
+    "name": "Ejerens plan",
+    "rec": "Afklar tidshorisont, købertyper og hvad du selv vil bagefter – og få en ekstern vurdering, så forventningerne passer til markedet."
+   }
+  ],
+  "questions": [
+   [
+    0,
+    "Hvad sker der, hvis du som ejer er væk i tre måneder?",
+    [
+     "Virksomheden går i stå",
+     "Det går, men store beslutninger og kunder venter",
+     "Ledergruppen klarer det meste",
+     "Det kører som normalt"
+    ]
+   ],
+   [
+    0,
+    "Hvor mange af de vigtigste kunderelationer ejer du personligt?",
+    [
+     "Næsten alle",
+     "De fleste",
+     "Nogle få",
+     "Ingen – de ligger hos medarbejderne"
+    ]
+   ],
+   [
+    1,
+    "Hvor stor en del af omsætningen kommer fra de tre største kunder?",
+    [
+     "Over 50 %",
+     "30–50 %",
+     "15–30 %",
+     "Under 15 %"
+    ]
+   ],
+   [
+    1,
+    "Hvor stor en del af omsætningen er tilbagevendende, fx serviceaftaler, abonnementer eller faste kunder?",
+    [
+     "Næsten ingen",
+     "Under en fjerdedel",
+     "Omkring halvdelen",
+     "Mere end halvdelen"
+    ]
+   ],
+   [
+    2,
+    "Hvordan ser regnskaberne ud de sidste tre år?",
+    [
+     "Svingende og svære at forklare",
+     "Svingende, men vi kan forklare det",
+     "Stabile",
+     "Stabil vækst og god indtjening"
+    ]
+   ],
+   [
+    2,
+    "Kan I hurtigt fremlægge kontrakter, regnskaber og nøgletal, hvis en køber spørger?",
+    [
+     "Nej, det ligger spredt",
+     "Det vil tage lang tid",
+     "Det meste er samlet",
+     "Ja, det ligger klar"
+    ]
+   ],
+   [
+    3,
+    "Er de vigtigste arbejdsgange beskrevet?",
+    [
+     "Nej, de ligger i hovederne",
+     "Nogle få",
+     "De vigtigste",
+     "Ja, og de bruges og opdateres"
+    ]
+   ],
+   [
+    3,
+    "Er der en leder, der kan føre virksomheden videre efter dig?",
+    [
+     "Nej",
+     "Måske på sigt",
+     "Ja, men vedkommende er ikke klar endnu",
+     "Ja, og vedkommende er klar"
+    ]
+   ],
+   [
+    4,
+    "Har du gjort dig klart, hvordan og hvornår du vil overdrage?",
+    [
+     "Nej",
+     "Jeg har tænkt på det",
+     "Jeg har en idé om tidspunkt og køber",
+     "Ja, med tidsplan, købertyper og prisforventning"
+    ]
+   ],
+   [
+    4,
+    "Har du fået vurderet, hvad virksomheden er værd?",
+    [
+     "Nej",
+     "Jeg har en fornemmelse",
+     "Revisoren har givet et bud",
+     "Ja, en ekstern vurdering inden for de sidste to år"
+    ]
+   ]
+  ],
+  "levels": [
+   [
+    35,
+    "Langt fra salgsklar",
+    "Virksomheden hviler i dag for meget på dig. Det trækker prisen ned og skræmmer købere. Det er godt nyt, at det kan ændres – men det tager typisk 2–3 år."
+   ],
+   [
+    65,
+    "På vej",
+    "Fundamentet er der, men en køber vil finde svage punkter. Brug de næste 12–24 måneder på at gøre virksomheden mindre afhængig af dig og få papirerne i orden."
+   ],
+   [
+    100,
+    "Salgsklar",
+    "Virksomheden kan klare en købers granskning. Næste skridt er at vælge købertype, proces og rådgivere – og at holde driften stærk, mens salget pågår."
    ]
   ]
  },
@@ -584,14 +1482,70 @@ var TESTS = {
    ]
   ]
  }
-};
+};   // reserve, hvis hjemmesiden ikke kan nås
+
+/** Testene fra hjemmesiden – gemt i en time. Falder tilbage til kopien ovenfor. */
+function getTests() {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get('tests_json');
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  try {
+    var res = UrlFetchApp.fetch(TESTS_URL, { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() === 200) {
+      var txt = res.getContentText('UTF-8');
+      var data = JSON.parse(txt);
+      if (txt.length < 95000) cache.put('tests_json', txt, 3600);
+      return data;
+    }
+    note('Kunne ikke hente tests (HTTP ' + res.getResponseCode() + ') – bruger kopien i scriptet');
+  } catch (err) {
+    note('Kunne ikke hente tests: ' + err + ' – bruger kopien i scriptet');
+  }
+  return TESTS;
+}
 
 /** Kør denne én gang fra editoren (vælg "setup" i menuen og tryk Run). */
 function setup() {
   sheet();
+  var t = getTests();                              // beder om tilladelse til at hente testene fra hjemmesiden
+  Logger.log('Tests fundet: ' + Object.keys(t).join(', '));
   var me = GmailApp.getAliases();                  // beder om tilladelse til at sende via Gmail
   var quota = MailApp.getRemainingDailyQuota();
-  Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota);
+  // Natlig sletning af gamle leads – oprettes kun én gang
+  var has = ScriptApp.getProjectTriggers().some(function (tr) { return tr.getHandlerFunction() === 'deleteOldLeads'; });
+  if (!has) ScriptApp.newTrigger('deleteOldLeads').timeBased().everyDays(1).atHour(3).inTimezone('Europe/Copenhagen').create();
+  var n = deleteOldLeads();
+  Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota +
+    '. Natlig GDPR-sletning er sat op' + (has ? ' (fandtes i forvejen)' : '') + '. Slettet nu: ' + n + ' gamle leads.');
+}
+
+/**
+ * Sletter leads (og loglinjer), der er ældre end RETENTION_MONTHS måneder.
+ * Leads med noget i kolonnen "Behold (kunde)" springes over.
+ * Kører automatisk hver nat kl. 3 – kan også køres manuelt fra editoren.
+ */
+function deleteOldLeads() {
+  var cutoff = new Date();
+  cutoff.setMonth(cutoff.getMonth() - RETENTION_MONTHS);
+  var lock = LockService.getScriptLock(); lock.waitLock(30000);
+  var deleted = 0, logDeleted = 0;
+  try {
+    var sh = sheet();
+    var rows = sh.getDataRange().getValues();
+    for (var i = rows.length - 1; i >= 1; i--) {       // nedefra, så rækkenumrene ikke flytter sig
+      var t = rows[i][0], keep = String(rows[i][11] || '').trim();
+      if (t instanceof Date && t < cutoff && !keep) { sh.deleteRow(i + 1); deleted++; }
+    }
+    var log = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Log');
+    if (log && log.getLastRow() > 0) {
+      var lr = log.getDataRange().getValues();
+      for (var j = lr.length - 1; j >= 0; j--) {
+        if (lr[j][0] instanceof Date && lr[j][0] < cutoff) { log.deleteRow(j + 1); logDeleted++; }
+      }
+    }
+  } finally { lock.releaseLock(); }
+  if (deleted || logDeleted) note('GDPR-sletning: ' + deleted + ' leads og ' + logDeleted + ' loglinjer ældre end ' + RETENTION_MONTHS + ' måneder');
+  return deleted;
 }
 
 function doPost(e) {
@@ -599,13 +1553,14 @@ function doPost(e) {
     if (!e || !e.postData) { note('Ingen data – doPost kaldes kun fra hjemmesiden, ikke med Run.'); return json({ ok: false, error: 'nodata' }); }
     var d = JSON.parse(e.postData.contents);
     if (d.hp_field) { note('Stoppet af spamfeltet'); return json({ ok: true }); }   // honeypot: bots udfylder feltet
-    var T = TESTS[d.test];
+    var T = getTests()[d.test];
     if (!T) { note('Ukendt test: ' + d.test); return json({ ok: false, error: 'test' }); }
     var answers = d.answers;
     if (!Array.isArray(answers) || answers.length !== T.questions.length) { note('Forkert antal svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     for (var i = 0; i < answers.length; i++) {
       if ([0, 1, 2, 3].indexOf(answers[i]) < 0) { note('Ugyldigt svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     }
+    var ref = /^[a-z0-9-]{1,60}$/.test(String(d.ref || '')) ? String(d.ref) : '';   // kundelink ?k=…
     var name = clean(d.name), company = clean(d.company), email = String(d.email || '').trim().slice(0, 120);
     if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) { note('Felter afvist: navn=' + !!name + ' virksomhed=' + !!company + ' mail=' + email + ' samtykke=' + d.consent); return json({ ok: false, error: 'fields' }); }
 
@@ -614,7 +1569,7 @@ function doPost(e) {
     try {
       sheet().appendRow([new Date(), T.title, name, email, company, r.pct, r.level[1],
         r.themes.map(function (t) { return t.name + ': ' + t.pct + '%'; }).join(' | '),
-        answers.join(','), 'Ja']);
+        answers.join(','), 'Ja', ref]);
     } finally { lock.releaseLock(); }
 
     if (mayMail(email)) {
@@ -627,7 +1582,7 @@ function doPost(e) {
         { htmlBody: html, name: OWNER_NAME + ', SondrupCxO' });
       GmailApp.sendEmail(Session.getEffectiveUser().getEmail(),
         'Nyt lead' + (T.lang === 'en' ? ' (EN)' : '') + ': ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
-        name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
+        name + ', ' + company + ' (' + email + ')\n' + (ref ? 'Kundelink: ' + ref + '\n' : '') + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
           r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n'));
     }
     note('OK – gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
@@ -688,8 +1643,10 @@ function sheet() {
   var sh = ss.getSheetByName('Leads');
   if (!sh) {
     sh = ss.insertSheet('Leads');
-    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke']);
+    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke', 'Kundelink', 'Behold (kunde)']);
     sh.setFrozenRows(1);
+  } else if (!sh.getRange(1, 11).getValue() || !sh.getRange(1, 12).getValue()) {
+    sh.getRange(1, 11, 1, 2).setValues([['Kundelink', 'Behold (kunde)']]);   // tilføjes til et eksisterende ark
   }
   return sh;
 }
