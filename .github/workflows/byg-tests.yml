@@ -1,0 +1,45 @@
+# Kører build/build.py automatisk, når testene rettes på GitHub,
+# og gemmer de opdaterede sider (forside, testsider, tests.html) i repoet.
+# GitHub Pages udgiver derefter siden som normalt.
+name: Byg tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'build/tests_data.py'
+      - 'build/build.py'
+      - 'build/Code.template.gs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: byg-tests
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Byg testsider, forside og tests.html
+        run: PYTHONDONTWRITEBYTECODE=1 python3 build/build.py
+
+      - name: Gem de opdaterede filer
+        run: |
+          if git diff --quiet; then
+            echo "Intet at opdatere."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Automatisk build af tests"
+          git push

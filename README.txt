@@ -21,7 +21,9 @@ Udestående:
   - DNS hos DanDomain og CNAME-fil, når siden skal på sondrupcxo.dk
   - Engelske versioner af testene
 
-Tests: ret spørgsmål og tekster i build/tests_data.py og kør python3 build/build.py.
+Tests: ret spørgsmål og tekster i build/tests_data.py. Det kan gøres direkte på GitHub
+(blyanten → Commit changes): GitHub kører så build/build.py automatisk (se fanen Actions),
+og siden er opdateret efter et par minutter. Lokalt: kør python3 build/build.py.
   - build.py laver testsiderne (test-<id>.html), forsidens testsektion, den skjulte
     testside tests.html, assets/tests-data.js/.json og apps-script/Code.gs.
   - Forsiden: sæt "front" i SHOW (1, 2, 3 = rækkefølge, 0 = kun via link) og kør build.py.
