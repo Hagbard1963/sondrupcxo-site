@@ -22,4 +22,12 @@ Udestående:
   - Engelske versioner af testene
 
 Tests: ret spørgsmål og tekster i build/tests_data.py og kør python3 build/build.py.
-Det opdaterer både testsiderne og apps-script/Code.gs (som skal kopieres til Google igen).
+  - build.py laver testsiderne (test-<id>.html), forsidens testsektion, den skjulte
+    testside tests.html, assets/tests-data.js/.json og apps-script/Code.gs.
+  - Forsiden: sæt "front" i SHOW (1, 2, 3 = rækkefølge, 0 = kun via link) og kør build.py.
+  - Google-scriptet henter testene fra assets/tests-data.json, så det skal IKKE kopieres
+    igen ved nye eller rettede tests – kun hvis selve scriptet ændres.
+  - Kundelink: test-<id>.html?k=kundenavn mærker besvarelsen (kolonnen "Kundelink").
+  - Mødeversion: test-<id>.html?m=1 viser hele rapporten og alle svar, kan udskrives
+    og gemmer intet.
+  - tests.html er ikke linket fra menuen og har noindex.

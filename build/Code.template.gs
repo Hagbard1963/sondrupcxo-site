@@ -9,6 +9,10 @@
  * vilkårligt indhold. Der er desuden en spærre på gentagne mails til samme
  * adresse og et dagligt loft over antal mails.
  *
+ * Testene hentes fra https://sondrupcxo.dk/assets/tests-data.json (gemmes i en time),
+ * så nye eller rettede tests virker uden at scriptet skal kopieres igen.
+ * Kopien i TESTS nedenfor bruges kun, hvis hjemmesiden ikke kan nås.
+ *
  * Genereret fra build/tests_data.py – ret spørgsmål og tekster dér.
  */
 
@@ -23,11 +27,34 @@ var SIGNATURE = '<table cellpadding="0" cellspacing="0" border="0" style="font-f
   '<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none"><img src="https://sondrupcxo.dk/assets/linkedin.png" width="16" height="16" alt="LinkedIn" style="vertical-align:-3px;border:0"></a>&nbsp;<a href="https://www.linkedin.com/in/sondrup" style="color:#3A62AA;text-decoration:none">linkedin.com/in/sondrup</a>' +
   '</td></tr></table>';
 
-var TESTS = __TESTS__;
+var TESTS_URL = 'https://sondrupcxo.dk/assets/tests-data.json';
+var TESTS = __TESTS__;   // reserve, hvis hjemmesiden ikke kan nås
+
+/** Testene fra hjemmesiden – gemt i en time. Falder tilbage til kopien ovenfor. */
+function getTests() {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get('tests_json');
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  try {
+    var res = UrlFetchApp.fetch(TESTS_URL, { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() === 200) {
+      var txt = res.getContentText('UTF-8');
+      var data = JSON.parse(txt);
+      if (txt.length < 95000) cache.put('tests_json', txt, 3600);
+      return data;
+    }
+    note('Kunne ikke hente tests (HTTP ' + res.getResponseCode() + ') – bruger kopien i scriptet');
+  } catch (err) {
+    note('Kunne ikke hente tests: ' + err + ' – bruger kopien i scriptet');
+  }
+  return TESTS;
+}
 
 /** Kør denne én gang fra editoren (vælg "setup" i menuen og tryk Run). */
 function setup() {
   sheet();
+  var t = getTests();                              // beder om tilladelse til at hente testene fra hjemmesiden
+  Logger.log('Tests fundet: ' + Object.keys(t).join(', '));
   var me = GmailApp.getAliases();                  // beder om tilladelse til at sende via Gmail
   var quota = MailApp.getRemainingDailyQuota();
   Logger.log('Klar. Leads gemmes i fanen "Leads". Mails tilbage i dag: ' + quota);
@@ -38,13 +65,14 @@ function doPost(e) {
     if (!e || !e.postData) { note('Ingen data – doPost kaldes kun fra hjemmesiden, ikke med Run.'); return json({ ok: false, error: 'nodata' }); }
     var d = JSON.parse(e.postData.contents);
     if (d.hp_field) { note('Stoppet af spamfeltet'); return json({ ok: true }); }   // honeypot: bots udfylder feltet
-    var T = TESTS[d.test];
+    var T = getTests()[d.test];
     if (!T) { note('Ukendt test: ' + d.test); return json({ ok: false, error: 'test' }); }
     var answers = d.answers;
     if (!Array.isArray(answers) || answers.length !== T.questions.length) { note('Forkert antal svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     for (var i = 0; i < answers.length; i++) {
       if ([0, 1, 2, 3].indexOf(answers[i]) < 0) { note('Ugyldigt svar: ' + JSON.stringify(answers)); return json({ ok: false, error: 'answers' }); }
     }
+    var ref = /^[a-z0-9-]{1,60}$/.test(String(d.ref || '')) ? String(d.ref) : '';   // kundelink ?k=…
     var name = clean(d.name), company = clean(d.company), email = String(d.email || '').trim().slice(0, 120);
     if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || d.consent !== true) { note('Felter afvist: navn=' + !!name + ' virksomhed=' + !!company + ' mail=' + email + ' samtykke=' + d.consent); return json({ ok: false, error: 'fields' }); }
 
@@ -53,7 +81,7 @@ function doPost(e) {
     try {
       sheet().appendRow([new Date(), T.title, name, email, company, r.pct, r.level[1],
         r.themes.map(function (t) { return t.name + ': ' + t.pct + '%'; }).join(' | '),
-        answers.join(','), 'Ja']);
+        answers.join(','), 'Ja', ref]);
     } finally { lock.releaseLock(); }
 
     if (mayMail(email)) {
@@ -66,7 +94,7 @@ function doPost(e) {
         { htmlBody: html, name: OWNER_NAME + ', SondrupCxO' });
       GmailApp.sendEmail(Session.getEffectiveUser().getEmail(),
         'Nyt lead' + (T.lang === 'en' ? ' (EN)' : '') + ': ' + company + ' (' + T.scoreLabel + ' ' + r.pct + '/100)',
-        name + ', ' + company + ' (' + email + ')\n' + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
+        name + ', ' + company + ' (' + email + ')\n' + (ref ? 'Kundelink: ' + ref + '\n' : '') + T.title + ': ' + r.pct + '/100 – ' + r.level[1] + '\n\n' +
           r.themes.map(function (t) { return t.name + ': ' + t.pct + ' %'; }).join('\n'));
     }
     note('OK – gemt: ' + company + ' · ' + T.title + ' · ' + r.pct + '/100');
@@ -127,8 +155,10 @@ function sheet() {
   var sh = ss.getSheetByName('Leads');
   if (!sh) {
     sh = ss.insertSheet('Leads');
-    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke']);
+    sh.appendRow(['Tidspunkt', 'Test', 'Navn', 'E-mail', 'Virksomhed', 'Score', 'Niveau', 'Temaer', 'Svar', 'Samtykke', 'Kundelink']);
     sh.setFrozenRows(1);
+  } else if (!sh.getRange(1, 11).getValue()) {
+    sh.getRange(1, 11).setValue('Kundelink');      // tilføjes til et eksisterende ark
   }
   return sh;
 }

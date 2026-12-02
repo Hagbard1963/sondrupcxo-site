@@ -7,6 +7,12 @@
   if (!root || !window.SONDRUP_TESTS) return;
   var T = window.SONDRUP_TESTS[root.getAttribute('data-test')];
   var URL = (window.SONDRUP_LEADS_URL || '').trim();
+  // Kundelink: ?k=kundenavn mærker besvarelsen i regnearket. Mødeversion: ?m=1 viser hele rapporten uden mailformular og gemmer intet.
+  var params = {};
+  try { params = new URLSearchParams(window.location.search); } catch (e) { params = { get: function () { return null; } }; }
+  var REF = String(params.get('k') || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,60}$/.test(REF)) REF = '';
+  var MEET = params.get('m') === '1';
   var answers = [];
   var step = 0;
   var I18N = {
@@ -17,7 +23,9 @@
       consent: 'Jeg accepterer, at SondrupCxO gemmer mine oplysninger og svar og må kontakte mig om resultatet. Læs ', policy: 'privatlivspolitikken', policyUrl: 'privatliv.html',
       send: 'Send mig rapporten', errFields: 'Udfyld navn, en gyldig e-mail og virksomhed.', errConsent: 'Sæt flueben for at acceptere, at vi må gemme dine oplysninger.', sending: 'Sender …',
       thanks: 'Tak – rapporten er på vej', sent: function (e) { return 'Rapporten er sendt til ' + e + '. Kan du ikke se den inden for et par minutter, så tjek dit spamfilter.'; },
-      err: 'Noget gik galt. Prøv igen, eller skriv direkte til per@sondrupcxo.dk.' },
+      err: 'Noget gik galt. Prøv igen, eller skriv direkte til per@sondrupcxo.dk.',
+      meetKicker: 'Mødeversion', meetNote: 'Mødeversion: Resultatet vises på skærmen og kan udskrives. Intet gemmes eller sendes.',
+      allRecs: 'Anbefalinger pr. tema', answersH: 'Jeres svar', print: 'Udskriv eller gem som PDF', brand: 'Test udviklet af SondrupCxO · sondrupcxo.dk' },
     en: { kicker: 'Free test', start: 'Start the test', note: 'You see your result straight away. If you want the report with recommendations, you can get it by email afterwards.',
       q: function (a, b) { return 'Question ' + a + ' of ' + b; }, back: '← Previous question', result: 'Your result', byTheme: 'Result by theme', again: 'Take the test again',
       recs: 'Your three most important recommendations', help: 'Would you like help with the next steps? ', write: 'Write to me', resultSubj: 'Result: ', slot: ', and we will find 30 minutes for a free, no-obligation conversation.',
@@ -25,7 +33,9 @@
       consent: 'I agree that SondrupCxO stores my details and answers and may contact me about the result. Read the ', policy: 'privacy policy', policyUrl: 'privacy.html',
       send: 'Send me the report', errFields: 'Please fill in your name, a valid email and your company.', errConsent: 'Please tick the box to accept that we may store your details.', sending: 'Sending …',
       thanks: 'Thank you – the report is on its way', sent: function (e) { return 'The report has been sent to ' + e + '. If you cannot see it within a few minutes, check your spam folder.'; },
-      err: 'Something went wrong. Please try again, or write directly to per@sondrupcxo.dk.' }
+      err: 'Something went wrong. Please try again, or write directly to per@sondrupcxo.dk.',
+      meetKicker: 'Meeting version', meetNote: 'Meeting version: the result is shown on screen and can be printed. Nothing is stored or sent.',
+      allRecs: 'Recommendations by theme', answersH: 'Your answers', print: 'Print or save as PDF', brand: 'Test developed by SondrupCxO · sondrupcxo.dk' }
   };
   var L = I18N[T.lang || 'da'];
 
@@ -49,14 +59,14 @@
 
   function intro() {
     clear();
-    root.appendChild(el('p', 'kicker', L.kicker));
+    root.appendChild(el('p', 'kicker', MEET ? L.meetKicker : L.kicker));
     root.appendChild(el('h1', null, T.title));
     root.appendChild(el('p', 'lead', T.intro));
     var b = el('button', 'btn', L.start);
     b.type = 'button';
     b.onclick = function () { step = 0; answers = []; question(); };
     root.appendChild(b);
-    root.appendChild(el('p', 'quiz-note', L.note));
+    root.appendChild(el('p', 'quiz-note', MEET ? L.meetNote : L.note));
   }
 
   function question() {
@@ -121,13 +131,23 @@
     root.appendChild(bars);
 
     var box = el('div', 'quiz-mail');
-    if (URL) { mailForm(box, r); } else { recsInline(box, r); }
+    if (MEET) { meeting(box, r); } else if (URL) { mailForm(box, r); } else { recsInline(box, r); }
     root.appendChild(box);
+    if (MEET) answersList();
 
+    var acts = el('div', 'quiz-acts');
+    if (MEET) {
+      var pr = el('button', 'btn', L.print);
+      pr.type = 'button';
+      pr.onclick = function () { window.print(); };
+      acts.appendChild(pr);
+    }
     var again = el('button', 'quiz-back', L.again);
     again.type = 'button';
     again.onclick = intro;
-    root.appendChild(again);
+    acts.appendChild(again);
+    root.appendChild(acts);
+    root.appendChild(el('p', 'quiz-brand', L.brand));
   }
 
   function recsList(r) {
@@ -150,6 +170,31 @@
     p.appendChild(a);
     p.appendChild(document.createTextNode(L.slot));
     box.appendChild(p);
+  }
+
+  // Mødeversion: anbefalinger for alle temaer, svageste først
+  function meeting(box, r) {
+    box.appendChild(el('h2', null, L.allRecs));
+    var ol = el('ol', 'quiz-recs');
+    r.themes.slice().sort(function (a, b) { return a.pct - b.pct || a.i - b.i; }).forEach(function (t) {
+      var li = el('li');
+      li.appendChild(el('strong', null, t.name + ' (' + t.pct + ' %): '));
+      li.appendChild(document.createTextNode(t.rec));
+      ol.appendChild(li);
+    });
+    box.appendChild(ol);
+  }
+
+  function answersList() {
+    root.appendChild(el('h2', 'quiz-h2', L.answersH));
+    var ol = el('ol', 'quiz-answers');
+    T.questions.forEach(function (q, i) {
+      var li = el('li');
+      li.appendChild(el('span', 'quiz-answers-q', q[1]));
+      li.appendChild(el('span', 'quiz-answers-a', q[2][answers[i]] + ' (' + answers[i] + '/3)'));
+      ol.appendChild(li);
+    });
+    root.appendChild(ol);
   }
 
   function mailForm(box, r) {
@@ -183,7 +228,7 @@
       if (!name.value.trim() || !comp.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = L.errFields; return; }
       if (!cb.checked) { msg.textContent = L.errConsent; return; }
       send.disabled = true; msg.textContent = L.sending;
-      var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, hp_field: hp.value });
+      var body = JSON.stringify({ test: T.id, answers: answers, name: name.value.trim(), email: em, company: comp.value.trim(), consent: true, hp_field: hp.value, ref: REF });
       // no-cors: Google Apps Script sender ikke de CORS-headere, browseren kræver for at læse svaret.
       // Besvarelsen når frem, men svaret kan ikke læses – derfor regnes et gennemført kald som succes.
       fetch(URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
