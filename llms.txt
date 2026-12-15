@@ -39,6 +39,7 @@ Per Sondrup er ikke udvikler, revisor, advokat, marketingbureau eller turnaround
 - [Gratis test: Klar til at vælge it-system?](https://sondrupcxo.dk/test-it-valg.html)
 - [Gratis test: Salgsklar virksomhed (ejerskifte)](https://sondrupcxo.dk/test-ejerskifte.html)
 - [Indsigter (artikler)](https://sondrupcxo.dk/indsigter/)
+- [Et advisory board er billigere, end du tror](https://sondrupcxo.dk/indsigter/advisory-board-billigere-end-du-tror.html)
 - ["Hold nu kæft, det er smart" – to prototyper på en formiddag](https://sondrupcxo.dk/indsigter/prototyper-paa-en-formiddag.html)
 - [Mandag et spørgsmål, torsdag et færdigt CRM-system](https://sondrupcxo.dk/indsigter/eget-crm-med-ai.html)
 - [Privatlivspolitik](https://sondrupcxo.dk/privatliv.html)
