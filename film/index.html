@@ -107,7 +107,7 @@ const BIG=true/* full detail everywhere; slow devices drop effects by themselves
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 let lang='da',v=0,goal=null,playing=false,yaw=.6,last=-1,hold=0,held=0,zoom=calm?0:.9;
-if(location.search==='?en')lang='en';
+if(location.search==='?en'){lang='en';document.querySelector('.top a').href='../en/'}
 /* arrivals: START = staff already there when a pause begins; the rest walk in while the text is read */
 const N=150,M=152,ADV=150,NEW=151,CHEF=49,isW=i=>i>2&&i<150&&(i<5||(i%3!==0&&i%12!==1&&!(i>50&&i%12===7))),START=[3,16,43,130],WALK=2.9;
 let coda=false,crowd=5,free=true,snap=true;const SOLVE=[2.3,1.7,2.1],solve=k=>coda||v>=k+1?1:v<k-1e-6?0:v>k+1e-6?(free?sm((v-k)/.1):1):!free&&hold>0?cl((held-hold-SOLVE[k])/1.6):0,unite=()=>v<2-1e-6||v>=3?0:free?cl((v-2.12)/.08):v>2+1e-6?cl((PAUSE-4.35+(v-2)*MOVE)/1):hold>0?cl(held-hold-4.35):0,codaT=()=>coda?(hold>0?held-hold:99):0,advIn=()=>v>.28,T3=()=>free||v<2.999?-1:coda?PAUSE+codaT():hold>0?held-hold:0,newIn=()=>T3()>1,meet=()=>!free&&v>=1&&v<1.26&&(v>1?true:hold>0&&held-hold>3),greet=()=>!free&&((v>.7&&v<1)||(v===1&&held-hold<.7));
@@ -678,4 +678,7 @@ function pace(raw){if(PC.skip>0){PC.skip--;return}if(raw>.25)return;PC.sum+=raw;
 function loop(ms){const t=ms/1000,raw=t-pt,dt=Math.min(.05,raw);pt=t;if(!film.on){step(dt);draw(t,dt);
  if(R&&!document.hidden&&t>2)pace(raw)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+// the film starts by itself once the picture is ready, unless the visitor has already taken over or prefers less motion
+let taken=calm||!R,ready=0;for(const x of['pointerdown','keydown'])document.querySelector('.slide').addEventListener(x,()=>taken=true);
+const auto=()=>{if(taken||film.on||playing)return;if(!document.hidden&&(fx||pt>9)&&++ready>5){$('play').click();return}setTimeout(auto,200)};auto();
 </script></body></html>

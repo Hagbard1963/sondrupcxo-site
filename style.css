@@ -339,3 +339,8 @@ footer a:hover{color:#fff}
 .hub-acts .btn,.hub-acts .btn-line{text-align:center;cursor:pointer;font-family:inherit;font-size:inherit}
 .hub-ok{font-size:13px;color:#1E6B3A;min-height:1em;text-align:center}
 @media print{header nav,footer,.quiz-acts,.quiz-back{display:none!important}header{position:static!important;box-shadow:none!important;border:0!important}.quiz{padding:0;min-height:0}.quiz-mail{background:none;padding:0}.quiz-opt,.quiz-bar div{-webkit-print-color-adjust:exact;print-color-adjust:exact}.quiz-brand{color:#1B2333}}
+
+/* Filmknap i toppen */
+.btn-film{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:#1F3864;font-weight:600;line-height:1.25;min-height:44px}
+.btn-film svg{flex:none;transition:transform .2s}.btn-film:hover svg{transform:scale(1.08)}.btn-film:hover span{text-decoration:underline;text-underline-offset:4px}
+.btn-film small{display:block;font-weight:400;font-size:13.5px;color:#5B6472}
